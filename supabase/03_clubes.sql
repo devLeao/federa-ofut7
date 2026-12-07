@@ -169,8 +169,8 @@ create policy "atletas_select"
   to authenticated
   using (public.pode_ver_dados() or (clube_id is not null and clube_id = public.meu_clube_id()));
 
--- O cadastro público avulso foi substituído pelo fluxo dos clubes
-revoke execute on function public.cadastrar_atleta(text, text, text, date, text) from anon, authenticated;
+-- O desligamento do cadastro avulso fica no 04_desligar_cadastro_avulso.sql,
+-- para rodar só DEPOIS que esta versão do site estiver no ar.
 
 -- ---------------------------------------------------------------------
 -- INSCRIÇÕES (pré-cadastro, ainda sem registro na federação)
