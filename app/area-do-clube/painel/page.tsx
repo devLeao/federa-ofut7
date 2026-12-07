@@ -1,0 +1,143 @@
+'use client'
+import { useCallback, useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabase'
+import { destinoDoPerfil, getPerfilLogado, Perfil } from '@/lib/perfil'
+import { Clube, ConfigFederacao } from '@/lib/clubes'
+import InscricoesClube from '@/components/clube/InscricoesClube'
+import { AtletasClube, DocumentosClube } from '@/components/clube/AtletasClube'
+import TransferenciasClube from '@/components/clube/TransferenciasClube'
+import DadosClube from '@/components/clube/DadosClube'
+import { AlertTriangle, ArrowRightLeft, ExternalLink, FileText, Loader2, LogOut, Settings, Shield, UserPlus, Users } from 'lucide-react'
+
+type Aba = 'inscricoes' | 'atletas' | 'documentos' | 'transferencias' | 'dados'
+
+const abas: { id: Aba; label: string; icon: typeof Users }[] = [
+  { id: 'inscricoes', label: 'Inscrições', icon: UserPlus },
+  { id: 'atletas', label: 'Atletas', icon: Users },
+  { id: 'documentos', label: 'Documentos', icon: FileText },
+  { id: 'transferencias', label: 'Transferências', icon: ArrowRightLeft },
+  { id: 'dados', label: 'Dados do clube', icon: Settings },
+]
+
+export default function PainelClube() {
+  const router = useRouter()
+  const [perfil, setPerfil] = useState<Perfil | null>(null)
+  const [clube, setClube] = useState<Clube | null>(null)
+  const [config, setConfig] = useState<ConfigFederacao | null>(null)
+  const [semClube, setSemClube] = useState(false)
+  const [aba, setAba] = useState<Aba>('inscricoes')
+  // Muda quando atletas são registrados, para as outras abas recarregarem
+  const [versao, setVersao] = useState(0)
+
+  const carregarClube = useCallback(async (userId: string) => {
+    const { data } = await supabase.from('clubes').select('*').eq('user_id', userId).maybeSingle()
+    if (!data || !(data as Clube).ativo) {
+      setSemClube(true)
+      return
+    }
+    setClube(data as Clube)
+  }, [])
+
+  useEffect(() => {
+    getPerfilLogado().then(async (p) => {
+      if (!p) return router.replace('/area-do-clube')
+      if (p.role !== 'clube') return router.replace(destinoDoPerfil(p))
+      setPerfil(p)
+      await carregarClube(p.id)
+      const { data } = await supabase.from('federacao_config').select('taxa_transferencia, chave_pix, favorecido_pix').eq('id', 1).maybeSingle()
+      setConfig((data as ConfigFederacao) || null)
+    })
+  }, [router, carregarClube])
+
+  async function sair() {
+    await supabase.auth.signOut()
+    router.push('/area-do-clube')
+  }
+
+  if (semClube) {
+    return (
+      <main className="min-h-screen bg-[#F4F4F5] flex items-center justify-center px-6">
+        <div className="bg-white rounded-3xl p-10 max-w-md text-center shadow-xl shadow-black/5">
+          <AlertTriangle className="mx-auto text-fem-red mb-4" size={36} />
+          <h1 className="text-xl font-black uppercase italic mb-2">Clube não encontrado</h1>
+          <p className="text-sm text-gray-500 mb-6">Seu acesso não está ligado a um clube ativo. Fale com a federação.</p>
+          <button onClick={sair} className="px-6 py-3 bg-black text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-fem-red">Sair</button>
+        </div>
+      </main>
+    )
+  }
+
+  if (!perfil || !clube) {
+    return (
+      <main className="min-h-screen bg-[#F4F4F5] flex items-center justify-center">
+        <Loader2 className="animate-spin text-fem-red" size={40} />
+      </main>
+    )
+  }
+
+  const incompleto = !clube.responsavel_cpf || !clube.responsavel_telefone || !clube.escudo_url
+
+  return (
+    <main className="min-h-screen bg-[#F4F4F5] text-black">
+      {/* TOPO */}
+      <header className="relative bg-[#0A0A0A] text-white px-6 pt-10 pb-24 overflow-hidden">
+        <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] bg-fem-red/25 blur-[140px] rounded-full pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex items-center justify-between gap-4 mb-10">
+            <Link href="/" className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/40 hover:text-white">← Portal FEM7SOC</Link>
+            <button onClick={sair} className="flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest text-white/60 hover:text-white hover:border-fem-red">
+              Sair <LogOut size={14} />
+            </button>
+          </div>
+          <div className="flex items-center gap-5">
+            <div className="w-20 h-20 shrink-0 rounded-3xl bg-white flex items-center justify-center overflow-hidden">
+              {clube.escudo_url ? <img src={clube.escudo_url} alt={clube.nome} className="w-full h-full object-contain p-2" /> : <Shield className="text-fem-red" size={34} />}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-fem-red">Área do Clube</p>
+              <h1 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter truncate">{clube.nome}</h1>
+              <Link href={`/clubes/${clube.slug}`} className="inline-flex items-center gap-1.5 mt-1 text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-white">
+                Ver página pública <ExternalLink size={12} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-6xl mx-auto px-6 -mt-12 relative z-20 pb-24">
+        {/* ABAS */}
+        <nav className="bg-white border border-black/5 rounded-2xl p-1.5 shadow-xl shadow-black/5 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+          {abas.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              onClick={() => setAba(id)}
+              className={`shrink-0 flex items-center gap-2 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-colors ${aba === id ? 'bg-fem-red text-white' : 'text-gray-500 hover:text-black hover:bg-[#F4F4F5]'}`}
+            >
+              <Icon size={15} /> {label}
+              {id === 'dados' && incompleto && <span className="w-2 h-2 rounded-full bg-amber-500" />}
+            </button>
+          ))}
+        </nav>
+
+        {incompleto && aba !== 'dados' && (
+          <button onClick={() => setAba('dados')} className="mt-4 w-full flex items-center gap-3 text-left bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900 hover:bg-amber-100 transition-colors">
+            <AlertTriangle size={18} className="shrink-0" />
+            <span><strong>Complete os dados do clube:</strong> escudo e CPF/telefone do responsável. Clique aqui.</span>
+          </button>
+        )}
+
+        <div className="mt-6">
+          {aba === 'inscricoes' && (
+            <InscricoesClube clube={clube} onClubeAtualizado={() => carregarClube(perfil.id)} onRegistrado={() => setVersao((v) => v + 1)} />
+          )}
+          {aba === 'atletas' && <AtletasClube clube={clube} versao={versao} />}
+          {aba === 'documentos' && <DocumentosClube clube={clube} versao={versao} />}
+          {aba === 'transferencias' && <TransferenciasClube clube={clube} config={config} />}
+          {aba === 'dados' && <DadosClube clube={clube} onSalvo={() => carregarClube(perfil.id)} />}
+        </div>
+      </div>
+    </main>
+  )
+}

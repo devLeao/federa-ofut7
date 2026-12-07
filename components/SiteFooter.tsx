@@ -30,7 +30,8 @@ export default function SiteFooter() {
             <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest text-white/60">
               <li><Link href="/" className="hover:text-black transition-colors">Início</Link></li>
               <li><Link href="/institucional" className="hover:text-black transition-colors">Institucional</Link></li>
-              <li><Link href="/cadastro-atleta" className="hover:text-black transition-colors">Cadastro de Atleta</Link></li>
+              <li><Link href="/clubes" className="hover:text-black transition-colors">Clubes Filiados</Link></li>
+              <li><Link href="/area-do-clube" className="hover:text-black transition-colors">Área do Clube</Link></li>
               <li><Link href="/atletas" className="hover:text-black transition-colors">Atletas Inscritos</Link></li>
               <li><Link href="/sumulas" className="hover:text-black transition-colors">Central de Súmulas</Link></li>
             </ul>

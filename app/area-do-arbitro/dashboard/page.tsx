@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { getPerfilLogado, Perfil } from '@/lib/perfil'
+import { destinoDoPerfil, getPerfilLogado, Perfil } from '@/lib/perfil'
 import { Camera, LogOut, Loader2, ArrowLeft, LayoutDashboard, History, CheckCircle2, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -18,6 +18,7 @@ export default function DashboardArbitro() {
   useEffect(() => {
     getPerfilLogado().then((p) => {
       if (!p) router.replace('/area-do-arbitro')
+      else if (p.role === 'clube' || p.role === 'consulta') router.replace(destinoDoPerfil(p))
       else setPerfil(p)
     })
   }, [router])

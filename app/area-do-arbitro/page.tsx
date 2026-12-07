@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Shield, Lock, ArrowRight, User, ArrowLeft, Loader2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-import { getPerfilLogado } from '@/lib/perfil'
+import { destinoDoPerfil, getPerfilLogado } from '@/lib/perfil'
 
 export default function LoginArbitro() {
   const [email, setEmail] = useState('')
@@ -34,7 +34,7 @@ export default function LoginArbitro() {
           await supabase.auth.signOut()
           alert("Acesso não autorizado ou desativado. Contate a federação.")
         } else {
-          router.push(perfil.role === 'admin' ? '/admin' : '/area-do-arbitro/dashboard')
+          router.push(destinoDoPerfil(perfil))
         }
       }
     } catch (err) {
