@@ -8,7 +8,10 @@ import { usePathname } from 'next/navigation'
 // Nas telas de sistema (painéis e formulários) a rolagem é sempre nativa.
 const SEM_EFEITO = ['/admin', '/area-do-clube', '/area-do-arbitro', '/inscricao']
 
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+// children como "any": o react-lenis usa tipos antigos do React, e o
+// ReactNode novo não é aceito por ele (quebra o build).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function SmoothScroll({ children }: { children: any }) {
   const [mounted, setMounted] = useState(false)
   const pathname = usePathname()
   const lenis = useLenis()
