@@ -45,7 +45,7 @@ export default function LoginClube() {
   }
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center px-6 relative overflow-hidden">
+    <main className="app-ui min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center px-6 relative overflow-hidden">
       
       {/* Elementos de fundo para profundidade */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">

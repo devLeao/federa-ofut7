@@ -42,11 +42,11 @@ begin
     (u_b, 'TESTE Ana Norte', 'realnorte@teste.fem7soc', 'clube');
 
   -- Clubes
-  insert into public.clubes (nome, slug, cidade, responsavel_nome, responsavel_cpf, responsavel_telefone, responsavel_email, user_id)
-  values ('TESTE Leões FC', 'teste-leoes-fc', 'Belo Horizonte', 'TESTE Marcos Leão', '52808414803', '31988887777', 'leoes@teste.fem7soc', u_a)
+  insert into public.clubes (nome, slug, cidade, endereco, escudo_url, responsavel_nome, responsavel_cpf, responsavel_telefone, responsavel_email, user_id)
+  values ('TESTE Leões FC', 'teste-leoes-fc', 'Belo Horizonte', 'Rua dos Esportes, 100 - Centro', '/escudos-teste/leoes-fc.svg', 'TESTE Marcos Leão', '52808414803', '31988887777', 'leoes@teste.fem7soc', u_a)
   returning id into c_a;
-  insert into public.clubes (nome, slug, cidade, responsavel_nome, responsavel_cpf, responsavel_telefone, responsavel_email, user_id)
-  values ('TESTE Real Norte', 'teste-real-norte', 'Vespasiano', 'TESTE Ana Norte', '52538885353', '31977776666', 'realnorte@teste.fem7soc', u_b)
+  insert into public.clubes (nome, slug, cidade, endereco, escudo_url, responsavel_nome, responsavel_cpf, responsavel_telefone, responsavel_email, user_id)
+  values ('TESTE Real Norte', 'teste-real-norte', 'Vespasiano', 'Av. Norte, 250 - Morro Alto', '/escudos-teste/real-norte.svg', 'TESTE Ana Norte', '52538885353', '31977776666', 'realnorte@teste.fem7soc', u_b)
   returning id into c_b;
 
   -- Documento nº 1: elenco do Leões

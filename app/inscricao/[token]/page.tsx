@@ -8,6 +8,7 @@ import SiteFooter from '@/components/SiteFooter'
 import PageHero from '@/components/PageHero'
 import FormAtleta, { DadosAtleta } from '@/components/FormAtleta'
 import { AlertTriangle, CheckCircle2, Loader2, Shield, ShieldCheck } from 'lucide-react'
+import EscudoClube from '@/components/EscudoClube'
 
 type ClubeConvite = { nome: string; cidade: string | null; escudo_url: string | null }
 
@@ -58,7 +59,7 @@ export default function InscricaoPorLink() {
         description="Preencha seus dados para o clube fazer o seu registro na Federação Mineira de Futebol 7 Society. Seus documentos ficam visíveis só para o clube e para a federação."
       />
 
-      <section className="flex-1 px-6 pb-24">
+      <section className="app-ui flex-1 px-4 sm:px-6 pb-24">
         <div className="max-w-3xl mx-auto -mt-12 relative z-20">
           {carregando ? (
             <div className="bg-white rounded-3xl p-16 flex justify-center shadow-xl shadow-black/5">
@@ -77,7 +78,7 @@ export default function InscricaoPorLink() {
             <div className="bg-white border border-black/5 rounded-3xl shadow-xl shadow-black/5 overflow-hidden">
               <div className="flex items-center gap-5 p-6 md:p-8 border-b border-black/5 bg-gradient-to-r from-fem-red/[0.06] to-transparent">
                 <div className="w-16 h-16 shrink-0 rounded-2xl bg-white border border-black/5 flex items-center justify-center overflow-hidden">
-                  {clube.escudo_url ? <img src={clube.escudo_url} alt={clube.nome} className="w-full h-full object-contain p-1" /> : <Shield className="text-fem-red" size={28} />}
+                  <EscudoClube nome={clube.nome} url={clube.escudo_url} className="w-full h-full p-1" />
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-fem-red">Você está se inscrevendo pelo</p>

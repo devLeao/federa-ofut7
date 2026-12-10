@@ -6,6 +6,7 @@ import { formatCpf } from '@/lib/atletas'
 import { Clube, formatTelefone } from '@/lib/clubes'
 import { botaoAdmin, cardAdmin, inputAdmin, labelAdmin, tokenAtual } from '@/components/admin/ui'
 import { ExternalLink, Loader2, Plus, Power, Shield, Users } from 'lucide-react'
+import EscudoClube from '@/components/EscudoClube'
 
 type ClubeComTotal = Clube & { atletas: { count: number }[] }
 
@@ -108,7 +109,7 @@ export default function ClubesAdmin({ podeEditar, onVerAtletas }: Props) {
               <li key={c.id} className={`p-4 bg-white/[0.02] border border-white/5 rounded-2xl ${c.ativo ? '' : 'opacity-50'}`}>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 shrink-0 rounded-xl bg-white flex items-center justify-center overflow-hidden">
-                    {c.escudo_url ? <img src={c.escudo_url} alt="" className="w-full h-full object-contain p-1" /> : <Shield className="text-fem-red" size={20} />}
+                    <EscudoClube nome={c.nome} url={c.escudo_url} className="w-full h-full p-1" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-black uppercase italic text-sm truncate">{c.nome}</p>

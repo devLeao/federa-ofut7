@@ -1,9 +1,14 @@
 'use client'
 import { ReactLenis, useLenis } from '@studio-freight/react-lenis'
-import { ReactNode, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
-export default function SmoothScroll({ children }: { children: any }) {
+// Rolagem suave só na roda do mouse (computador). No celular o toque usa a
+// rolagem nativa do aparelho: com o syncTouch ligado a tela "escorregava".
+// Nas telas de sistema (painéis e formulários) a rolagem é sempre nativa.
+const SEM_EFEITO = ['/admin', '/area-do-clube', '/area-do-arbitro', '/inscricao']
+
+export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false)
   const pathname = usePathname()
   const lenis = useLenis()
@@ -14,26 +19,26 @@ export default function SmoothScroll({ children }: { children: any }) {
 
   // Reseta o scroll para o topo sempre que a rota mudar
   useEffect(() => {
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true })
-    }
+    if (lenis) lenis.scrollTo(0, { immediate: true })
+    else window.scrollTo(0, 0)
   }, [pathname, lenis])
 
-  if (!mounted) {
+  const semEfeito = SEM_EFEITO.some((rota) => pathname?.startsWith(rota))
+
+  if (!mounted || semEfeito) {
     return <>{children}</>
   }
 
   return (
-    <ReactLenis 
-      root 
-      autoRaf={true} 
-      options={{ 
-        lerp: 0.1, 
-        duration: 1.5, 
+    <ReactLenis
+      root
+      autoRaf={true}
+      options={{
+        lerp: 0.12,
         smoothWheel: true,
-        syncTouch: true,
+        syncTouch: false,
         wheelMultiplier: 1,
-        touchMultiplier: 2
+        touchMultiplier: 1,
       }}
     >
       {children}

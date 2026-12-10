@@ -7,6 +7,7 @@ import { Search, UserPlus, AlertTriangle, RotateCcw, Users, ArrowUpDown, Shield 
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import PageHero, { HeroStat } from '@/components/PageHero'
+import EscudoClube from '@/components/EscudoClube'
 
 type AtletaPublico = {
   registro: number
@@ -176,7 +177,7 @@ export default function PaginaAtletas() {
                     {atleta.clube_nome && atleta.clube_slug ? (
                       <Link href={`/clubes/${atleta.clube_slug}`} className="flex items-center gap-2 mt-2 group/clube">
                         <span className="w-5 h-5 shrink-0 rounded-md bg-[#F4F4F5] flex items-center justify-center overflow-hidden">
-                          {atleta.clube_escudo ? <img src={atleta.clube_escudo} alt="" className="w-full h-full object-contain" /> : <Shield size={11} className="text-fem-red" />}
+                          <EscudoClube nome={atleta.clube_nome} url={atleta.clube_escudo} className="w-full h-full p-0" />
                         </span>
                         <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider truncate group-hover/clube:text-fem-red">{atleta.clube_nome}</span>
                       </Link>

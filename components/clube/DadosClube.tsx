@@ -4,7 +4,8 @@ import { supabase } from '@/lib/supabase'
 import { formatCpf, isValidCpf, onlyDigits } from '@/lib/atletas'
 import { Clube, formatTelefone, traduzirErro } from '@/lib/clubes'
 import { inputClass, labelClass } from '@/components/FormAtleta'
-import { AlertTriangle, CheckCircle2, Loader2, Save, Shield, Upload } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Loader2, Save, Upload } from 'lucide-react'
+import EscudoClube from '@/components/EscudoClube'
 
 type Props = {
   clube: Clube
@@ -72,7 +73,7 @@ export default function DadosClube({ clube, onSalvo }: Props) {
     <form onSubmit={salvar} className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start [&>*]:min-w-0">
       <div className="bg-white border border-black/5 rounded-3xl p-6 text-center shadow-sm">
         <div className="w-36 h-36 mx-auto rounded-3xl bg-[#F4F4F5] border border-black/5 flex items-center justify-center overflow-hidden">
-          {escudoUrl ? <img src={escudoUrl} alt="Escudo" className="w-full h-full object-contain p-3" /> : <Shield className="text-gray-300" size={56} />}
+          <EscudoClube nome={(nome || clube.nome)} url={escudoUrl} className="w-full h-full p-3" />
         </div>
         <label className="relative mt-5 inline-flex items-center gap-2 px-5 py-3 bg-black text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-fem-red transition-colors cursor-pointer">
           {enviandoEscudo ? <Loader2 className="animate-spin" size={14} /> : <Upload size={14} />}

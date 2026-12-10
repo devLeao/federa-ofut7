@@ -9,7 +9,7 @@ import TransferenciasAdmin from '@/components/admin/TransferenciasAdmin'
 import AtletasAdmin from '@/components/admin/AtletasAdmin'
 import AcessosAdmin from '@/components/admin/AcessosAdmin'
 import ConfigAdmin from '@/components/admin/ConfigAdmin'
-import { ArrowLeft, ArrowRightLeft, Eye, KeyRound, Loader2, LogOut, Settings, Shield, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRightLeft, Eye, FileClock, KeyRound, Loader2, LogOut, Settings, Shield, Users, UserX } from 'lucide-react'
 
 type Aba = 'clubes' | 'transferencias' | 'atletas' | 'acessos' | 'config'
 
@@ -20,6 +20,7 @@ export default function AreaAdmin() {
   const [clubeFiltro, setClubeFiltro] = useState('')
   const [versao, setVersao] = useState(0)
   const [pendentes, setPendentes] = useState(0)
+  const [resumo, setResumo] = useState<{ clubes: number; atletas: number; semClube: number; fichas: number } | null>(null)
 
   // Só admin e consulta entram aqui
   useEffect(() => {
@@ -29,6 +30,19 @@ export default function AreaAdmin() {
       setPerfil(p)
     })
   }, [router])
+
+  // Números do resumo no topo
+  useEffect(() => {
+    if (!perfil) return
+    Promise.all([
+      supabase.from('clubes').select('id', { count: 'exact', head: true }).eq('ativo', true),
+      supabase.from('atletas').select('id', { count: 'exact', head: true }),
+      supabase.from('atletas').select('id', { count: 'exact', head: true }).is('clube_id', null),
+      supabase.from('inscricoes').select('id', { count: 'exact', head: true }),
+    ]).then(([c, a, s, f]) => {
+      setResumo({ clubes: c.count || 0, atletas: a.count || 0, semClube: s.count || 0, fichas: f.count || 0 })
+    })
+  }, [perfil, versao])
 
   // Contador de transferências esperando decisão
   useEffect(() => {
@@ -46,7 +60,7 @@ export default function AreaAdmin() {
 
   if (!perfil) {
     return (
-      <main className="min-h-screen bg-[#050505] flex items-center justify-center">
+      <main className="app-ui min-h-screen bg-[#050505] flex items-center justify-center">
         <Loader2 className="animate-spin text-fem-red" size={40} />
       </main>
     )
@@ -62,7 +76,7 @@ export default function AreaAdmin() {
   ]
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-28 px-6 pb-20">
+    <main className="app-ui min-h-screen bg-[#050505] text-white pt-16 md:pt-24 px-4 sm:px-6 pb-20 overflow-x-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap justify-between items-center gap-4 mb-10">
           <div>
@@ -87,6 +101,33 @@ export default function AreaAdmin() {
             <span className="text-[10px] font-black uppercase tracking-widest">Encerrar Sessão</span>
             <LogOut size={16} />
           </button>
+        </div>
+
+        {/* RESUMO */}
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+          {[
+            { label: 'Clubes ativos', valor: resumo?.clubes, aba: 'clubes' as Aba, icon: Shield },
+            { label: 'Atletas registrados', valor: resumo?.atletas, aba: 'atletas' as Aba, icon: Users },
+            { label: 'Atletas sem clube', valor: resumo?.semClube, aba: 'atletas' as Aba, icon: UserX, filtro: 'sem' },
+            { label: 'Fichas nos clubes', valor: resumo?.fichas, aba: 'clubes' as Aba, icon: FileClock, dica: 'ainda sem documento' },
+            { label: 'Transferências abertas', valor: resumo ? pendentes : undefined, aba: 'transferencias' as Aba, icon: ArrowRightLeft, alerta: pendentes > 0 },
+          ].map(({ label, valor, aba: destino, icon: Icon, filtro, dica, alerta }) => (
+            <button
+              key={label}
+              onClick={() => {
+                if (filtro) setClubeFiltro(filtro)
+                setAba(destino)
+              }}
+              className={`text-left p-4 md:p-5 rounded-2xl border transition-colors ${alerta ? 'bg-fem-red/10 border-fem-red/40 hover:border-fem-red' : 'bg-[#0A0A0A] border-white/5 hover:border-white/20'}`}
+            >
+              <Icon size={18} className={alerta ? 'text-fem-red' : 'text-gray-500'} />
+              <p className="font-display text-3xl md:text-4xl font-extrabold mt-3 leading-none">
+                {valor === undefined ? <span className="inline-block w-8 h-7 bg-white/10 rounded animate-pulse" /> : valor}
+              </p>
+              <p className="text-sm font-semibold text-gray-300 mt-1.5">{label}</p>
+              {dica && <p className="text-xs text-gray-500">{dica}</p>}
+            </button>
+          ))}
         </div>
 
         <nav className="flex gap-1 p-1.5 bg-[#0A0A0A] border border-white/5 rounded-2xl mb-8 overflow-x-auto [scrollbar-width:none]">

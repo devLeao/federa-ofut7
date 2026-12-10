@@ -47,3 +47,38 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #E30613 #ffffff;
 }
+/* =====================================================================
+   TELAS DO SISTEMA (área do clube, painel da federação, inscrição)
+   Fonte mais limpa e legível: Barlow no texto, Barlow Condensed nos
+   títulos, sem itálico e com os textinhos um pouco maiores.
+   ===================================================================== */
+.app-ui {
+  font-family: var(--font-barlow), system-ui, sans-serif;
+}
+.app-ui h1,
+.app-ui h2,
+.app-ui h3,
+.app-ui h4,
+.app-ui .font-display {
+  font-family: var(--font-barlow-condensed), var(--font-barlow), system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+.app-ui .italic {
+  font-style: normal;
+}
+.app-ui .text-\[9px\] {
+  font-size: 10.5px;
+}
+.app-ui .text-\[10px\] {
+  font-size: 11.5px;
+}
+.app-ui .text-\[11px\] {
+  font-size: 12.5px;
+}
+.app-ui .tracking-widest,
+.app-ui .tracking-\[0\.2em\],
+.app-ui .tracking-\[0\.25em\],
+.app-ui .tracking-\[0\.3em\] {
+  letter-spacing: 0.08em;
+}

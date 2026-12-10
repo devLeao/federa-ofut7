@@ -7,7 +7,8 @@ import { formatRegistro } from '@/lib/atletas'
 import { ClubePublico } from '@/lib/clubes'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
-import { AlertTriangle, ArrowLeft, Loader2, MapPin, Search, Shield, Users } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Loader2, MapPin, Search, Users } from 'lucide-react'
+import EscudoClube from '@/components/EscudoClube'
 
 type AtletaElenco = { registro: number; nome: string; foto_url: string }
 
@@ -63,7 +64,7 @@ export default function PaginaClube() {
               </Link>
               <div className="flex flex-col md:flex-row md:items-end gap-8">
                 <div className="w-32 h-32 md:w-40 md:h-40 shrink-0 rounded-[2rem] bg-white flex items-center justify-center overflow-hidden shadow-2xl shadow-fem-red/20">
-                  {clube.escudo_url ? <img src={clube.escudo_url} alt={clube.nome} className="w-full h-full object-contain p-3" /> : <Shield className="text-fem-red" size={56} />}
+                  <EscudoClube nome={clube.nome} url={clube.escudo_url} className="w-full h-full p-3" />
                 </div>
                 <div className="flex-1">
                   <p className="text-[10px] font-black uppercase tracking-[0.3em] text-fem-red mb-3">Clube filiado FEM7SOC</p>

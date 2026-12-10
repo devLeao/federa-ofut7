@@ -7,6 +7,7 @@ import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import PageHero, { HeroStat } from '@/components/PageHero'
 import { AlertTriangle, ArrowRight, MapPin, Search, Shield, Users } from 'lucide-react'
+import EscudoClube from '@/components/EscudoClube'
 
 export default function PaginaClubes() {
   const [clubes, setClubes] = useState<ClubePublico[]>([])
@@ -93,7 +94,7 @@ export default function PaginaClubes() {
                   <div className="relative h-40 bg-gradient-to-br from-[#0A0A0A] to-[#2a0606] flex items-center justify-center">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(179,19,18,0.45),transparent_60%)]" />
                     <div className="relative w-24 h-24 rounded-3xl bg-white flex items-center justify-center overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                      {c.escudo_url ? <img src={c.escudo_url} alt={c.nome} className="w-full h-full object-contain p-2" /> : <Shield className="text-fem-red" size={40} />}
+                      <EscudoClube nome={c.nome} url={c.escudo_url} className="w-full h-full p-2" />
                     </div>
                   </div>
                   <div className="p-5">
