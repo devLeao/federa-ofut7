@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { formatRegistro } from '@/lib/atletas'
-import { Search, UserPlus, AlertTriangle, RotateCcw, Users, ArrowUpDown } from 'lucide-react'
+import { Search, UserPlus, AlertTriangle, RotateCcw, Users, ArrowUpDown, Shield } from 'lucide-react'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import PageHero, { HeroStat } from '@/components/PageHero'
@@ -13,6 +13,9 @@ type AtletaPublico = {
   nome: string
   foto_url: string
   created_at: string
+  clube_nome: string | null
+  clube_slug: string | null
+  clube_escudo: string | null
 }
 
 type Ordem = 'registro' | 'nome' | 'recentes'
@@ -33,7 +36,7 @@ export default function PaginaAtletas() {
   const fetchAtletas = useCallback(() => {
     supabase
       .from('atletas_publico')
-      .select('registro, nome, foto_url, created_at')
+      .select('registro, nome, foto_url, created_at, clube_nome, clube_slug, clube_escudo')
       .order('registro', { ascending: true })
       .then(({ data, error }) => {
         if (error) setErro(error.message)
@@ -60,7 +63,7 @@ export default function PaginaAtletas() {
 
   const termo = busca.trim().toLowerCase().replace(/^#/, '')
   const atletasFiltrados = atletas
-    .filter((a) => !termo || a.nome.toLowerCase().includes(termo) || formatRegistro(a.registro).includes(termo))
+    .filter((a) => !termo || a.nome.toLowerCase().includes(termo) || formatRegistro(a.registro).includes(termo) || (a.clube_nome || '').toLowerCase().includes(termo))
     .sort((a, b) => {
       if (ordem === 'nome') return a.nome.localeCompare(b.nome, 'pt-BR')
       if (ordem === 'recentes') return b.created_at.localeCompare(a.created_at)
@@ -76,7 +79,7 @@ export default function PaginaAtletas() {
         eyebrow="Registro Oficial"
         title="Atletas"
         highlight="Inscritos"
-        description="Atletas com registro ativo na Federação Mineira de Futebol 7 Society. Ainda não tem sua carteirinha? Faça o cadastro online."
+        description="Atletas com registro ativo na Federação Mineira de Futebol 7 Society. O registro é feito pelo clube: fale com o representante do seu time."
       >
         <HeroStat value={loading ? '—' : atletas.length} label="Registrados" />
         <HeroStat value={loading ? '—' : `+${novosNoMes}`} label="Neste mês" />
@@ -90,7 +93,7 @@ export default function PaginaAtletas() {
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
               <input
                 type="text"
-                placeholder="Buscar por nome ou nº de registro..."
+                placeholder="Buscar por nome, registro ou clube..."
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 className="w-full bg-[#F4F4F5] border border-transparent focus:border-fem-red/40 focus:bg-white p-4 pl-14 rounded-2xl outline-none transition-all font-semibold text-sm placeholder:text-gray-400"
@@ -107,11 +110,11 @@ export default function PaginaAtletas() {
               </select>
             </label>
             <Link
-              href="/cadastro-atleta"
+              href="/clubes"
               className="flex items-center justify-center gap-3 px-7 py-4 bg-fem-red hover:bg-black text-white rounded-2xl transition-colors shadow-lg shadow-fem-red/20"
             >
-              <UserPlus size={16} />
-              <span className="text-[10px] font-black uppercase tracking-widest">Cadastrar atleta</span>
+              <Shield size={16} />
+              <span className="text-[10px] font-black uppercase tracking-widest">Ver clubes</span>
             </Link>
           </div>
 
@@ -170,9 +173,16 @@ export default function PaginaAtletas() {
                     <h3 className="text-sm md:text-base font-black uppercase italic leading-tight tracking-tight line-clamp-2 min-h-[2.5em]">
                       {atleta.nome}
                     </h3>
-                    <p className="text-[9px] text-gray-400 font-bold uppercase tracking-widest mt-2">
-                      Desde {new Date(atleta.created_at).toLocaleDateString('pt-BR')}
-                    </p>
+                    {atleta.clube_nome && atleta.clube_slug ? (
+                      <Link href={`/clubes/${atleta.clube_slug}`} className="flex items-center gap-2 mt-2 group/clube">
+                        <span className="w-5 h-5 shrink-0 rounded-md bg-[#F4F4F5] flex items-center justify-center overflow-hidden">
+                          {atleta.clube_escudo ? <img src={atleta.clube_escudo} alt="" className="w-full h-full object-contain" /> : <Shield size={11} className="text-fem-red" />}
+                        </span>
+                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider truncate group-hover/clube:text-fem-red">{atleta.clube_nome}</span>
+                      </Link>
+                    ) : (
+                      <p className="text-[9px] text-gray-400 font-bold uppercase tracking-widest mt-2">Sem clube</p>
+                    )}
                   </div>
                   <div className="bg-fem-red text-white text-center py-1.5 text-[9px] font-black uppercase tracking-[0.4em]">
                     Atleta
@@ -191,7 +201,7 @@ export default function PaginaAtletas() {
               </p>
               {!termo && (
                 <Link href="/cadastro-atleta" className="inline-flex items-center gap-2 px-6 py-3 bg-fem-red text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-black transition-colors">
-                  <UserPlus size={14} /> Seja o primeiro
+                  <UserPlus size={14} /> Como se registrar
                 </Link>
               )}
             </div>

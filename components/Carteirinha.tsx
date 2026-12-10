@@ -12,6 +12,9 @@ const INK = '#1a1a1a'
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
+    // Fotos do Supabase vêm de outro domínio: sem isso o canvas fica
+    // "contaminado" e não dá para gerar PNG/PDF
+    if (/^https?:/.test(src)) img.crossOrigin = 'anonymous'
     img.onload = () => resolve(img)
     img.onerror = reject
     img.src = src
@@ -165,13 +168,8 @@ export async function drawCarteirinha(
   drawField(ctx, 'Data Nascimento:', formatData(atleta.dataNascimento), 625, 50, 340, 760, family)
   drawField(ctx, 'Registro:', formatRegistro(atleta.registro), 625, 800, 945, 1156, family)
 
-  // Linha extra abaixo do nome (como na carteirinha física)
-  ctx.strokeStyle = '#555'
-  ctx.lineWidth = 2
-  ctx.beginPath()
-  ctx.moveTo(50, 395)
-  ctx.lineTo(760, 395)
-  ctx.stroke()
+  // Clube do atleta (na carteirinha física era a linha extra abaixo do nome)
+  drawField(ctx, 'Clube:', (atleta.clube || '').toUpperCase(), 405, 50, 170, 760, family)
 
   // Faixa vermelha inferior
   ctx.fillStyle = RED
@@ -290,6 +288,30 @@ export async function montarPdfCarteirinha(atleta: AtletaCarteirinha, fotoUrl: s
   pdf.addPage([85.6, 54], 'landscape')
   pdf.addImage(verso.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 85.6, 54)
   return pdf
+}
+
+// Várias carteirinhas num PDF só (frente e verso de cada uma, em sequência)
+export async function gerarPdfCarteirinhas(
+  itens: { atleta: AtletaCarteirinha; fotoUrl: string | null }[],
+  nomeArquivo: string,
+) {
+  if (itens.length === 0) return
+  const { jsPDF } = await import('jspdf')
+  const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [85.6, 54] })
+  const canvas = document.createElement('canvas')
+  canvas.width = CARD_W
+  canvas.height = CARD_H
+
+  for (let i = 0; i < itens.length; i++) {
+    const { atleta, fotoUrl } = itens[i]
+    if (i > 0) pdf.addPage([85.6, 54], 'landscape')
+    await drawCarteirinha(canvas, atleta, fotoUrl, false)
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 85.6, 54)
+    pdf.addPage([85.6, 54], 'landscape')
+    await drawVerso(canvas, atleta, false)
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 85.6, 54)
+  }
+  pdf.save(nomeArquivo)
 }
 
 export async function gerarPdfCarteirinha(atleta: AtletaCarteirinha, fotoUrl: string | null) {

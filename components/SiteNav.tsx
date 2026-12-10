@@ -9,8 +9,10 @@ import { Menu, X } from 'lucide-react'
 const links = [
   { href: '/', label: 'Início' },
   { href: '/institucional', label: 'Institucional' },
-  { href: '/area-do-arbitro', label: 'Área do Árbitro' },
+  { href: '/clubes', label: 'Clubes' },
   { href: '/atletas', label: 'Atletas' },
+  { href: '/area-do-clube', label: 'Área do Clube' },
+  { href: '/area-do-arbitro', label: 'Área do Árbitro' },
 ]
 
 // Navbar vermelha das páginas internas (mesma identidade da home)
@@ -32,7 +34,7 @@ export default function SiteNav() {
         </Link>
 
         {/* MENU DESKTOP */}
-        <div className="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">
+        <div className="hidden lg:flex items-center gap-7 xl:gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -56,7 +58,7 @@ export default function SiteNav() {
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Abrir menu"
-          className="md:hidden p-2 text-white hover:bg-white/10 rounded-full transition-colors"
+          className="lg:hidden p-2 text-white hover:bg-white/10 rounded-full transition-colors"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -69,7 +71,7 @@ export default function SiteNav() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="absolute top-full left-0 w-full bg-fem-red border-b border-white/10 overflow-hidden md:hidden shadow-2xl"
+            className="absolute top-full left-0 w-full bg-fem-red border-b border-white/10 overflow-hidden lg:hidden shadow-2xl"
           >
             <div className="flex flex-col p-8 gap-6 text-white">
               {[...links, { href: '/sumulas', label: 'Súmulas' }].map((link) => (

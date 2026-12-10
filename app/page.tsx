@@ -93,7 +93,7 @@ export default function Home() {
           </Link>
           
           {/* MENU DESKTOP */}
-          <div className="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">
+          <div className="hidden lg:flex items-center gap-7 xl:gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">
             <Link 
               href="/" 
               onClick={(e) => {
@@ -113,8 +113,16 @@ export default function Home() {
               Área do Árbitro
             </Link>
 
+            <Link href="/clubes" className="hover:text-black transition-colors">
+              Clubes
+            </Link>
+
             <Link href="/atletas" className="hover:text-black transition-colors">
               Atletas
+            </Link>
+
+            <Link href="/area-do-clube" className="hover:text-black transition-colors">
+              Área do Clube
             </Link>
 
             <Link href="/sumulas">
@@ -125,7 +133,7 @@ export default function Home() {
           </div>
 
           {/* CONTROLES MOBILE */}
-          <div className="flex items-center gap-4 md:hidden">
+          <div className="flex items-center gap-4 lg:hidden">
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)} 
               className="p-2 text-white hover:bg-white/10 rounded-full transition-colors"
@@ -142,7 +150,7 @@ export default function Home() {
               initial={{ opacity: 0, height: 0 }} 
               animate={{ opacity: 1, height: 'auto' }} 
               exit={{ opacity: 0, height: 0 }} 
-              className="absolute top-full left-0 w-full bg-fem-red border-b border-white/10 overflow-hidden md:hidden shadow-2xl"
+              className="absolute top-full left-0 w-full bg-fem-red border-b border-white/10 overflow-hidden lg:hidden shadow-2xl"
             >
               <div className="flex flex-col p-8 gap-6 text-white">
                 <Link 
@@ -173,11 +181,27 @@ export default function Home() {
                 </Link>
 
                 <Link
+                  href="/clubes"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-2xl font-black uppercase italic hover:text-black transition-colors"
+                >
+                  Clubes
+                </Link>
+
+                <Link
                   href="/atletas"
                   onClick={() => setIsMenuOpen(false)}
                   className="text-2xl font-black uppercase italic hover:text-black transition-colors"
                 >
                   Atletas
+                </Link>
+
+                <Link
+                  href="/area-do-clube"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-2xl font-black uppercase italic hover:text-black transition-colors"
+                >
+                  Área do Clube
                 </Link>
 
                 <Link 
@@ -832,7 +856,8 @@ export default function Home() {
         <ul className="space-y-4 text-[10px] font-bold uppercase tracking-widest text-white/60">
           <li><Link href="/" className="hover:text-black transition-colors">Início</Link></li>
           <li><Link href="/institucional" className="hover:text-black transition-colors">Institucional</Link></li>
-          <li><Link href="/cadastro-atleta" className="hover:text-black transition-colors">Cadastro de Atleta</Link></li>
+          <li><Link href="/clubes" className="hover:text-black transition-colors">Clubes Filiados</Link></li>
+          <li><Link href="/area-do-clube" className="hover:text-black transition-colors">Área do Clube</Link></li>
           <li><Link href="/atletas" className="hover:text-black transition-colors">Atletas Inscritos</Link></li>
 
           <li><Link href="/sumulas" className="hover:text-black transition-colors">Central de Súmulas</Link></li>

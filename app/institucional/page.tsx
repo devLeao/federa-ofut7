@@ -170,11 +170,11 @@ export default function PaginaInstitucional() {
                 <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none">
                   Faça parte da <span className="text-fem-red">Federação</span>
                 </h2>
-                <p className="text-white/50 mt-4 max-w-lg">Registre-se como atleta oficial ou consulte as súmulas das competições chanceladas pela FEM7SOC.</p>
+                <p className="text-white/50 mt-4 max-w-lg">Filie seu clube, registre seus atletas ou consulte as súmulas das competições chanceladas pela FEM7SOC.</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/cadastro-atleta" className="group flex items-center justify-center gap-3 px-7 py-4 bg-fem-red hover:bg-white hover:text-black rounded-2xl transition-colors text-[10px] font-black uppercase tracking-widest">
-                  <IdCard size={16} /> Cadastrar atleta <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  <IdCard size={16} /> Como se registrar <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link href="/sumulas" className="flex items-center justify-center gap-3 px-7 py-4 bg-white/5 border border-white/15 hover:border-white rounded-2xl transition-colors text-[10px] font-black uppercase tracking-widest">
                   <FileText size={16} /> Ver súmulas
