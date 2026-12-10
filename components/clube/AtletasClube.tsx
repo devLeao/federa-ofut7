@@ -38,7 +38,7 @@ export function AtletasClube({ clube, versao }: Props) {
   async function baixarTodas() {
     setGerando(true)
     try {
-      await baixarCarteirinhas(filtrados, clube.nome, clube.nome)
+      await baixarCarteirinhas(filtrados, clube.nome)
     } catch (error) {
       alert('Erro ao gerar o PDF: ' + (error as Error).message)
     } finally {
@@ -87,7 +87,7 @@ export function AtletasClube({ clube, versao }: Props) {
         </ul>
       )}
 
-      {aberto && <VerCarteirinha atleta={aberto} clubeNome={clube.nome} onFechar={() => setAberto(null)} />}
+      {aberto && <VerCarteirinha atleta={aberto} onFechar={() => setAberto(null)} />}
     </div>
   )
 }
@@ -112,8 +112,8 @@ export function DocumentosClube({ clube, versao }: Props) {
   async function baixar(lista: Lista, tipo: 'doc' | 'cart') {
     setBaixando(lista.id + tipo)
     try {
-      if (tipo === 'doc') await baixarDocumento(lista, clube.nome, clube.responsavel_nome)
-      else await baixarCarteirinhasDaLista(lista, clube.nome)
+      if (tipo === 'doc') await baixarDocumento(lista, clube)
+      else await baixarCarteirinhasDaLista(lista)
     } catch (error) {
       alert('Erro ao gerar o PDF: ' + (error as Error).message)
     } finally {

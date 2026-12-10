@@ -168,8 +168,14 @@ export async function drawCarteirinha(
   drawField(ctx, 'Data Nascimento:', formatData(atleta.dataNascimento), 625, 50, 340, 760, family)
   drawField(ctx, 'Registro:', formatRegistro(atleta.registro), 625, 800, 945, 1156, family)
 
-  // Clube do atleta (na carteirinha física era a linha extra abaixo do nome)
-  drawField(ctx, 'Clube:', (atleta.clube || '').toUpperCase(), 405, 50, 170, 760, family)
+  // Linha extra abaixo do nome (como na carteirinha física). A carteirinha
+  // não mostra o clube: ela é a identidade do atleta e vale em qualquer time.
+  ctx.strokeStyle = '#555'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(50, 395)
+  ctx.lineTo(760, 395)
+  ctx.stroke()
 
   // Faixa vermelha inferior
   ctx.fillStyle = RED

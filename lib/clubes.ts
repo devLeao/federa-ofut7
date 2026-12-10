@@ -1,10 +1,11 @@
-import { formatCpf, formatData, formatRegistro } from '@/lib/atletas'
+import { formatCpf, formatRegistro } from '@/lib/atletas'
 
 export type Clube = {
   id: string
   nome: string
   slug: string
   cidade: string | null
+  endereco: string | null
   escudo_url: string | null
   responsavel_nome: string | null
   responsavel_cpf: string | null
@@ -59,6 +60,7 @@ export type Lista = {
   numero: number
   clube_id: string
   total: number
+  observacoes: string | null
   created_at: string
 }
 
@@ -123,6 +125,7 @@ const mensagens: Record<string, string> = {
   CPF_INVALIDO: 'CPF inválido. Confira os números.',
   NOME_INVALIDO: 'Informe o nome completo.',
   RG_INVALIDO: 'Informe um RG válido.',
+  TELEFONE_INVALIDO: 'Informe o telefone do atleta com DDD.',
   DATA_INVALIDA: 'Informe uma data de nascimento válida.',
   FOTO_OBRIGATORIA: 'A foto do atleta é obrigatória.',
   JA_REGISTRADO_NESTE_CLUBE: 'Este atleta já está registrado neste clube.',
@@ -147,96 +150,188 @@ export function traduzirErro(error: unknown) {
   return message || 'Ocorreu um erro. Tente novamente.'
 }
 
-// PDF do documento oficial: lista de atletas vinculados ao clube
+// Logo da federação em base64 para o PDF
+async function carregarLogo(): Promise<string | null> {
+  try {
+    const blob = await fetch('/logo.png').then((r) => (r.ok ? r.blob() : Promise.reject()))
+    return await new Promise((resolve) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result as string)
+      reader.onerror = () => resolve(null)
+      reader.readAsDataURL(blob)
+    })
+  } catch {
+    return null
+  }
+}
+
+// PDF no mesmo modelo da "Ficha de Inscrição de Clubes" em papel da FEM7SOC
 export async function gerarPdfDocumento(dados: {
   numero: number
   data: string
-  clube: string
-  responsavel: string | null
-  atletas: { registro: number; nome: string; cpf: string; data_nascimento: string }[]
+  observacoes: string | null
+  clube: Pick<Clube, 'nome' | 'responsavel_nome' | 'responsavel_cpf' | 'responsavel_telefone' | 'responsavel_email' | 'endereco' | 'cidade'>
+  atletas: { registro: number; nome: string; cpf: string; telefone: string | null }[]
 }) {
   const { jsPDF } = await import('jspdf')
+  const logo = await carregarLogo()
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
-  const W = 210
-  const margem = 16
 
-  // Cabeçalho
-  pdf.setFillColor(179, 19, 18)
-  pdf.rect(0, 0, W, 30, 'F')
-  pdf.setTextColor(255, 255, 255)
-  pdf.setFont('helvetica', 'bold')
-  pdf.setFontSize(15)
-  pdf.text('FEDERAÇÃO MINEIRA DE FUTEBOL 7 SOCIETY', margem, 13)
-  pdf.setFontSize(10)
-  pdf.setFont('helvetica', 'normal')
-  pdf.text('Documento de vínculo de atletas ao clube', margem, 21)
-  pdf.setFont('helvetica', 'bold')
-  pdf.text(`Nº ${String(dados.numero).padStart(5, '0')}`, W - margem, 13, { align: 'right' })
-  pdf.setFont('helvetica', 'normal')
-  pdf.text(new Date(dados.data).toLocaleDateString('pt-BR'), W - margem, 21, { align: 'right' })
+  const X = 13
+  const W = 184
+  const LINHA = 5.6
+  const colLabel = 30
+  // Colunas da tabela de atletas: Nº inscrição | Nome | CPF | Telefone
+  const cols = [30, 104, 25, 25]
+  const LINHAS_MINIMAS = 22
 
-  pdf.setTextColor(20, 20, 20)
-  pdf.setFontSize(11)
-  pdf.setFont('helvetica', 'bold')
-  pdf.text(`Clube: ${dados.clube}`, margem, 42)
-  pdf.setFont('helvetica', 'normal')
-  if (dados.responsavel) pdf.text(`Representante: ${dados.responsavel}`, margem, 49)
-  pdf.text(`Total de atletas: ${dados.atletas.length}`, margem, dados.responsavel ? 56 : 49)
+  const nomeArquivo = `ficha-inscricao-${String(dados.numero).padStart(5, '0')}-${slugify(dados.clube.nome)}.pdf`
+  const contato = [dados.clube.responsavel_telefone ? formatTelefone(dados.clube.responsavel_telefone) : '', dados.clube.responsavel_email || '']
+    .filter(Boolean)
+    .join('  •  ')
+  const endereco = [dados.clube.endereco, dados.clube.cidade].filter(Boolean).join(' - ')
 
-  // Tabela
-  const colunas = [
-    { titulo: 'REGISTRO', x: margem },
-    { titulo: 'NOME', x: margem + 26 },
-    { titulo: 'CPF', x: margem + 112 },
-    { titulo: 'NASCIMENTO', x: margem + 150 },
-  ]
-  let y = 68
+  pdf.setDrawColor(0)
+  pdf.setTextColor(0)
 
-  const cabecalhoTabela = () => {
-    pdf.setFillColor(240, 240, 240)
-    pdf.rect(margem - 2, y - 5, W - margem * 2 + 4, 8, 'F')
-    pdf.setFont('helvetica', 'bold')
+  // Cabeçalho, campos do clube e título ATLETAS. Repete em cada página.
+  const cabecalho = (pagina: number, totalPaginas: number) => {
+    let y = 20
+    const topo = y
+    // Logo + título
+    pdf.setLineWidth(0.5)
+    pdf.setFillColor(242, 242, 242)
+    pdf.rect(X + colLabel, y, W - colLabel, 13, 'F')
+    pdf.rect(X + colLabel, y + 13, W - colLabel, 8, 'F')
+    if (logo) pdf.addImage(logo, 'PNG', X + 4, y + 1.5, 22, 18)
+    pdf.setFont('helvetica', 'bolditalic')
+    pdf.setFontSize(13)
+    pdf.text('FEDERAÇÃO MINEIRA DE FUTEBOL 7 SOCIETY', X + colLabel + (W - colLabel) / 2, y + 8.5, { align: 'center' })
+    pdf.setFontSize(9.5)
+    pdf.text('FICHA DE INSCRIÇÃO DE CLUBES', X + colLabel + (W - colLabel) / 2, y + 18.3, { align: 'center' })
+    pdf.setLineWidth(0.25)
+    pdf.line(X + colLabel, y, X + colLabel, y + 21)
+    pdf.line(X + colLabel, y + 13, X + W, y + 13)
+    y += 21
+
+    // Campos do clube
+    const campos: [string, string][] = [
+      ['EQUIPE:', dados.clube.nome.toUpperCase()],
+      ['RESPONSAVEL:', (dados.clube.responsavel_nome || '').toUpperCase()],
+      ['CPF:', dados.clube.responsavel_cpf ? formatCpf(dados.clube.responsavel_cpf) : ''],
+      ['CONTATO:', contato],
+      ['ENDEREÇO:', endereco.toUpperCase()],
+    ]
     pdf.setFontSize(8)
-    colunas.forEach((c) => pdf.text(c.titulo, c.x, y))
-    y += 8
+    campos.forEach(([label, valor]) => {
+      pdf.line(X, y, X + W, y)
+      pdf.setFont('helvetica', 'normal')
+      pdf.text(label, X + 1.2, y + 4)
+      pdf.setFont('helvetica', 'bold')
+      pdf.text(pdf.splitTextToSize(valor, W - colLabel - 3)[0] || '', X + colLabel + 2, y + 4)
+      pdf.line(X + colLabel, y, X + colLabel, y + LINHA)
+      y += LINHA
+    })
+
+    // Faixa ATLETAS
+    pdf.line(X, y, X + W, y)
+    pdf.setFillColor(242, 242, 242)
+    pdf.rect(X, y, W, 6.5, 'F')
+    pdf.setFont('helvetica', 'bolditalic')
+    pdf.setFontSize(10)
+    pdf.text('ATLETAS', X + W / 2, y + 4.7, { align: 'center' })
+    y += 6.5
+    pdf.line(X, y, X + W, y)
+
+    // Cabeçalho da tabela
     pdf.setFont('helvetica', 'normal')
-    pdf.setFontSize(9)
+    pdf.setFontSize(7.5)
+    let cx = X
+    const titulos = ['Nº INSCRIÇÃO', 'NOME', 'CPF', 'TELEFONE']
+    titulos.forEach((t, i) => {
+      if (i === 0) pdf.text(t, cx + 1.2, y + 3.9)
+      else pdf.text(t, cx + cols[i] / 2, y + 3.9, { align: 'center' })
+      cx += cols[i]
+    })
+
+    // Rodapé com documento, data e página
+    pdf.setFontSize(7)
+    pdf.setTextColor(110)
+    pdf.text(
+      `Documento nº ${String(dados.numero).padStart(5, '0')}  •  ${new Date(dados.data).toLocaleDateString('pt-BR')}  •  Página ${pagina} de ${totalPaginas}`,
+      X + W,
+      290,
+      { align: 'right' },
+    )
+    pdf.setTextColor(0)
+    return { topo, y }
   }
 
-  cabecalhoTabela()
-  dados.atletas.forEach((a, i) => {
-    if (y > 270) {
-      pdf.addPage()
-      y = 20
-      cabecalhoTabela()
-    }
-    if (i % 2 === 1) {
-      pdf.setFillColor(250, 250, 250)
-      pdf.rect(margem - 2, y - 5, W - margem * 2 + 4, 7, 'F')
-    }
-    pdf.text(formatRegistro(a.registro), colunas[0].x, y)
-    pdf.text(pdf.splitTextToSize(a.nome.toUpperCase(), 82)[0], colunas[1].x, y)
-    pdf.text(formatCpf(a.cpf), colunas[2].x, y)
-    pdf.text(formatData(a.data_nascimento), colunas[3].x, y)
-    y += 7
-  })
+  // Quantas linhas cabem por página: a última precisa de espaço para as observações
+  const porPaginaCheia = 36
+  const porUltima = LINHAS_MINIMAS
+  const total = dados.atletas.length
+  const paginas = total <= porUltima ? 1 : 1 + Math.ceil((total - porUltima) / porPaginaCheia)
 
-  // Assinaturas
-  if (y > 240) {
-    pdf.addPage()
-    y = 30
+  let indice = 0
+  for (let p = 1; p <= paginas; p++) {
+    if (p > 1) pdf.addPage()
+    const ultima = p === paginas
+    // Páginas do meio enchem até 36 linhas, deixando pelo menos 1 atleta para a última
+    const linhasNaPagina = ultima ? Math.max(porUltima, total - indice) : Math.min(porPaginaCheia, total - indice - 1)
+    const { topo, y: inicio } = cabecalho(p, paginas)
+    let y = inicio + LINHA
+
+    pdf.setFont('helvetica', 'normal')
+    pdf.setFontSize(8.5)
+    for (let l = 0; l < linhasNaPagina; l++) {
+      pdf.line(X, y, X + W, y)
+      const a = dados.atletas[indice]
+      if (a) {
+        let cx = X
+        pdf.text(formatRegistro(a.registro), cx + 1.5, y + 4)
+        cx += cols[0]
+        pdf.text(pdf.splitTextToSize(a.nome.toUpperCase(), cols[1] - 3)[0], cx + 1.5, y + 4)
+        cx += cols[1]
+        pdf.text(formatCpf(a.cpf), cx + cols[2] / 2, y + 4, { align: 'center' })
+        cx += cols[2]
+        pdf.text(a.telefone ? formatTelefone(a.telefone) : '', cx + cols[3] / 2, y + 4, { align: 'center' })
+        indice++
+      }
+      y += LINHA
+    }
+    pdf.line(X, y, X + W, y)
+
+    // Linhas verticais da tabela
+    let cx = X
+    for (let i = 0; i < cols.length - 1; i++) {
+      cx += cols[i]
+      pdf.line(cx, inicio, cx, y)
+    }
+
+    if (ultima) {
+      // OBSERVAÇÕES
+      pdf.setFillColor(242, 242, 242)
+      pdf.rect(X, y, W, 6.5, 'F')
+      pdf.setFont('helvetica', 'bolditalic')
+      pdf.setFontSize(10)
+      pdf.text('OBSERVAÇÕES', X + W / 2, y + 4.7, { align: 'center' })
+      y += 6.5
+      pdf.line(X, y, X + W, y)
+      const fim = Math.max(y + 40, 262)
+      if (dados.observacoes) {
+        pdf.setFont('helvetica', 'normal')
+        pdf.setFontSize(9)
+        pdf.text(pdf.splitTextToSize(dados.observacoes, W - 6), X + 3, y + 5.5)
+      }
+      y = fim
+    }
+
+    // Moldura grossa externa, como na ficha de papel
+    pdf.setLineWidth(0.6)
+    pdf.rect(X, topo, W, y - topo)
+    pdf.setLineWidth(0.25)
   }
-  y += 25
-  pdf.setDrawColor(120, 120, 120)
-  pdf.line(margem, y, margem + 75, y)
-  pdf.line(W - margem - 75, y, W - margem, y)
-  pdf.setFontSize(9)
-  pdf.text('Representante do clube', margem + 37.5, y + 5, { align: 'center' })
-  pdf.text('Federação (FEM7SOC)', W - margem - 37.5, y + 5, { align: 'center' })
 
-  pdf.setFontSize(7)
-  pdf.setTextColor(130, 130, 130)
-  pdf.text('Documento gerado pelo sistema da FEM7SOC. Os atletas listados estão registrados e vinculados ao clube acima.', W / 2, 290, { align: 'center' })
-
-  pdf.save(`documento-${String(dados.numero).padStart(5, '0')}-${slugify(dados.clube)}.pdf`)
+  pdf.save(nomeArquivo)
 }

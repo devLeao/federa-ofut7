@@ -4,7 +4,6 @@ export type AtletaCarteirinha = {
   cpf: string
   dataNascimento: string // yyyy-mm-dd
   registro: number | null
-  clube?: string | null
 }
 
 export function onlyDigits(value: string) {

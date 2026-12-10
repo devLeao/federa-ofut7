@@ -50,9 +50,8 @@ export default function AtletasAdmin({ clubeFiltro, onClubeFiltro, versao }: Pro
   async function baixarTodas() {
     setGerando(true)
     try {
-      // Cada carteirinha leva o nome do próprio clube
       await gerarPdfCarteirinhas(
-        filtrados.map((a) => ({ atleta: paraCarteirinha(a, a.clubes?.nome || null), fotoUrl: a.foto_url })),
+        filtrados.map((a) => ({ atleta: paraCarteirinha(a), fotoUrl: a.foto_url })),
         'carteirinhas-fem7soc.pdf',
       )
     } catch (error) {
@@ -130,7 +129,7 @@ export default function AtletasAdmin({ clubeFiltro, onClubeFiltro, versao }: Pro
         </div>
       )}
 
-      {aberto && <VerCarteirinha atleta={aberto} clubeNome={aberto.clubes?.nome || null} onFechar={() => setAberto(null)} />}
+      {aberto && <VerCarteirinha atleta={aberto} onFechar={() => setAberto(null)} />}
     </div>
   )
 }

@@ -7,20 +7,19 @@ import { Loader2, Printer, X } from 'lucide-react'
 
 type Props = {
   atleta: AtletaCompleto
-  clubeNome: string | null
   onFechar: () => void
 }
 
 // Janela com a carteirinha (frente/verso) e o botão do PDF
-export default function VerCarteirinha({ atleta, clubeNome, onFechar }: Props) {
+export default function VerCarteirinha({ atleta, onFechar }: Props) {
   const [lado, setLado] = useState<'frente' | 'verso'>('frente')
   const [gerando, setGerando] = useState(false)
-  const dados = paraCarteirinha(atleta, clubeNome)
+  const dados = paraCarteirinha(atleta)
 
   async function pdf() {
     setGerando(true)
     try {
-      await baixarCarteirinha(atleta, clubeNome)
+      await baixarCarteirinha(atleta)
     } catch (error) {
       alert('Erro ao gerar o PDF: ' + (error as Error).message)
     } finally {

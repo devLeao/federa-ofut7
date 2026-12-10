@@ -58,6 +58,7 @@ export default function FormAtleta({ textoBotao, onSalvar }: Props) {
     if (rg.trim().length < 4) return 'Informe um RG válido.'
     if (!isValidCpf(cpf)) return 'CPF inválido. Confira os números.'
     if (!dataNascimento || dataNascimento > hoje) return 'Informe uma data de nascimento válida.'
+    if (onlyDigits(telefone).length < 10) return 'Informe o telefone do atleta com DDD.'
     if (!foto) return 'A foto do atleta é obrigatória.'
     return ''
   }
@@ -121,7 +122,7 @@ export default function FormAtleta({ textoBotao, onSalvar }: Props) {
           <input value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)} max={hoje} type="date" className={inputClass} />
         </div>
         <div className="flex flex-col gap-2">
-          <label className={labelClass}>Telefone / WhatsApp (opcional)</label>
+          <label className={labelClass}>Telefone / WhatsApp</label>
           <input value={telefone} onChange={(e) => setTelefone(formatTelefone(e.target.value))} inputMode="tel" type="text" placeholder="(31) 99999-9999" className={inputClass} />
         </div>
       </div>

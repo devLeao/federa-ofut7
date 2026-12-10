@@ -33,6 +33,7 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
   const [copiado, setCopiado] = useState(false)
   const [erro, setErro] = useState('')
   const [salvoAgora, setSalvoAgora] = useState('')
+  const [observacoes, setObservacoes] = useState('')
 
   const link = typeof window !== 'undefined' ? `${window.location.origin}/inscricao/${clube.convite_token}` : ''
 
@@ -112,7 +113,10 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
 
     setRegistrando(true)
     setErro('')
-    const { data, error } = await supabase.rpc('registrar_lista', { p_inscricoes: [...selecionadas] })
+    const { data, error } = await supabase.rpc('registrar_lista', {
+      p_inscricoes: [...selecionadas],
+      p_observacoes: observacoes.trim() || null,
+    })
     setRegistrando(false)
     if (error) return setErro(traduzirErro(error))
 
@@ -124,6 +128,7 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
     }
     setResultado({ lista, registrados: r.registrados, ignorados: r.ignorados || [] })
     setSelecionadas(new Set())
+    setObservacoes('')
     carregar()
     onRegistrado()
   }
@@ -132,8 +137,8 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
     if (!resultado?.lista) return
     setBaixando(tipo)
     try {
-      if (tipo === 'doc') await baixarDocumento(resultado.lista, clube.nome, clube.responsavel_nome)
-      else await baixarCarteirinhasDaLista(resultado.lista, clube.nome)
+      if (tipo === 'doc') await baixarDocumento(resultado.lista, clube)
+      else await baixarCarteirinhasDaLista(resultado.lista)
     } catch (error) {
       alert('Erro ao gerar o PDF: ' + (error as Error).message)
     } finally {
@@ -292,6 +297,17 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
           </p>
         ) : (
           <>
+            <div className="px-6 md:px-8 py-4 border-b border-black/5">
+              <label className="text-[10px] uppercase font-black text-gray-500 tracking-widest">Observações do documento (opcional)</label>
+              <textarea
+                value={observacoes}
+                onChange={(e) => setObservacoes(e.target.value)}
+                maxLength={500}
+                rows={2}
+                placeholder="Vai no campo OBSERVAÇÕES da ficha de inscrição. Ex: campeonato, categoria..."
+                className="mt-2 w-full bg-[#F4F4F5] border border-transparent focus:border-fem-red/40 focus:bg-white p-3 rounded-xl outline-none text-sm font-semibold placeholder:text-gray-400 resize-none"
+              />
+            </div>
             <label className="flex items-center gap-3 px-6 md:px-8 py-3 bg-[#FAFAFA] border-b border-black/5 cursor-pointer">
               <input
                 type="checkbox"

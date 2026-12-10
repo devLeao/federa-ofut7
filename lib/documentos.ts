@@ -1,17 +1,17 @@
 'use client'
 import { supabase } from '@/lib/supabase'
 import { AtletaCarteirinha } from '@/lib/atletas'
-import { AtletaCompleto, gerarPdfDocumento, Lista, slugify } from '@/lib/clubes'
+import { AtletaCompleto, Clube, gerarPdfDocumento, Lista, slugify } from '@/lib/clubes'
 import { gerarPdfCarteirinha, gerarPdfCarteirinhas } from '@/components/Carteirinha'
 
-export function paraCarteirinha(a: AtletaCompleto, clubeNome: string | null): AtletaCarteirinha {
+// A carteirinha é a identidade do atleta: não leva o clube
+export function paraCarteirinha(a: AtletaCompleto): AtletaCarteirinha {
   return {
     nome: a.nome,
     rg: a.rg,
     cpf: a.cpf,
     dataNascimento: a.data_nascimento,
     registro: a.registro,
-    clube: clubeNome,
   }
 }
 
@@ -25,35 +25,36 @@ export async function atletasDaLista(listaId: string) {
   return ((data || []) as unknown as { atletas: AtletaCompleto | null }[])
     .map((linha) => linha.atletas)
     .filter((a): a is AtletaCompleto => !!a)
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+    .sort((a, b) => a.registro - b.registro)
 }
 
-export async function baixarDocumento(lista: Lista, clubeNome: string, responsavel: string | null) {
+// PDF no modelo da Ficha de Inscrição de Clubes oficial
+export async function baixarDocumento(lista: Lista, clube: Clube) {
   const atletas = await atletasDaLista(lista.id)
   await gerarPdfDocumento({
     numero: lista.numero,
     data: lista.created_at,
-    clube: clubeNome,
-    responsavel,
+    observacoes: lista.observacoes,
+    clube,
     atletas,
   })
 }
 
-export async function baixarCarteirinhasDaLista(lista: Lista, clubeNome: string) {
+export async function baixarCarteirinhasDaLista(lista: Lista) {
   const atletas = await atletasDaLista(lista.id)
   await gerarPdfCarteirinhas(
-    atletas.map((a) => ({ atleta: paraCarteirinha(a, clubeNome), fotoUrl: a.foto_url })),
+    atletas.map((a) => ({ atleta: paraCarteirinha(a), fotoUrl: a.foto_url })),
     `carteirinhas-documento-${String(lista.numero).padStart(5, '0')}.pdf`,
   )
 }
 
-export async function baixarCarteirinhas(atletas: AtletaCompleto[], clubeNome: string | null, nome: string) {
+export async function baixarCarteirinhas(atletas: AtletaCompleto[], nome: string) {
   await gerarPdfCarteirinhas(
-    atletas.map((a) => ({ atleta: paraCarteirinha(a, clubeNome), fotoUrl: a.foto_url })),
+    atletas.map((a) => ({ atleta: paraCarteirinha(a), fotoUrl: a.foto_url })),
     `carteirinhas-${slugify(nome) || 'atletas'}.pdf`,
   )
 }
 
-export async function baixarCarteirinha(a: AtletaCompleto, clubeNome: string | null) {
-  await gerarPdfCarteirinha(paraCarteirinha(a, clubeNome), a.foto_url)
+export async function baixarCarteirinha(a: AtletaCompleto) {
+  await gerarPdfCarteirinha(paraCarteirinha(a), a.foto_url)
 }

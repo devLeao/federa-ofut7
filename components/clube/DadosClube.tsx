@@ -14,6 +14,7 @@ type Props = {
 export default function DadosClube({ clube, onSalvo }: Props) {
   const [nome, setNome] = useState(clube.nome)
   const [cidade, setCidade] = useState(clube.cidade || '')
+  const [endereco, setEndereco] = useState(clube.endereco || '')
   const [escudoUrl, setEscudoUrl] = useState(clube.escudo_url || '')
   const [respNome, setRespNome] = useState(clube.responsavel_nome || '')
   const [respCpf, setRespCpf] = useState(clube.responsavel_cpf ? formatCpf(clube.responsavel_cpf) : '')
@@ -54,6 +55,7 @@ export default function DadosClube({ clube, onSalvo }: Props) {
     const { error } = await supabase.rpc('atualizar_meu_clube', {
       p_nome: nome,
       p_cidade: cidade,
+      p_endereco: endereco,
       p_escudo_url: escudoUrl,
       p_responsavel_nome: respNome,
       p_responsavel_cpf: onlyDigits(respCpf),
@@ -83,7 +85,7 @@ export default function DadosClube({ clube, onSalvo }: Props) {
       <div className="bg-white border border-black/5 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
         <div>
           <h3 className="text-lg font-black uppercase italic tracking-tight">Informações do clube</h3>
-          <p className="text-xs text-gray-500 mt-1">Nome, cidade e escudo aparecem na página pública do clube.</p>
+          <p className="text-xs text-gray-500 mt-1">Nome, cidade e escudo aparecem na página pública. O endereço vai só na ficha de inscrição.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           <div className="flex flex-col gap-2">
@@ -93,6 +95,10 @@ export default function DadosClube({ clube, onSalvo }: Props) {
           <div className="flex flex-col gap-2">
             <label className={labelClass}>Cidade</label>
             <input value={cidade} onChange={(e) => setCidade(e.target.value)} maxLength={60} placeholder="Ex: Belo Horizonte" className={inputClass} />
+          </div>
+          <div className="flex flex-col gap-2 md:col-span-2">
+            <label className={labelClass}>Endereço (sede ou campo)</label>
+            <input value={endereco} onChange={(e) => setEndereco(e.target.value)} maxLength={150} placeholder="Rua, número, bairro" className={inputClass} />
           </div>
         </div>
 

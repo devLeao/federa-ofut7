@@ -138,6 +138,7 @@ export default function ClubesAdmin({ podeEditar, onVerAtletas }: Props) {
                   <span><span className="text-gray-600">Responsável:</span> {c.responsavel_nome || '—'}</span>
                   <span><span className="text-gray-600">CPF:</span> {c.responsavel_cpf ? formatCpf(c.responsavel_cpf) : '—'}</span>
                   <span><span className="text-gray-600">Contato:</span> {c.responsavel_telefone ? formatTelefone(c.responsavel_telefone) : c.responsavel_email || '—'}</span>
+                  {c.endereco && <span className="sm:col-span-3"><span className="text-gray-600">Endereço:</span> {c.endereco}</span>}
                 </div>
               </li>
             ))}
