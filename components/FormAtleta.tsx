@@ -100,12 +100,12 @@ export default function FormAtleta({ textoBotao, onSalvar }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 min-w-0">
         <label className={labelClass}>Nome completo</label>
         <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={60} type="text" placeholder="Nome igual ao documento" className={inputClass} />
       </div>
 
-      <div className="grid md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 [&>*]:min-w-0">
         <div className="flex flex-col gap-2">
           <label className={labelClass}>RG</label>
           <input value={rg} onChange={(e) => setRg(e.target.value.toUpperCase())} maxLength={20} type="text" placeholder="Ex: MG-12.345.678" className={inputClass} />
@@ -116,7 +116,7 @@ export default function FormAtleta({ textoBotao, onSalvar }: Props) {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 [&>*]:min-w-0">
         <div className="flex flex-col gap-2">
           <label className={labelClass}>Data de nascimento</label>
           <input value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)} max={hoje} type="date" className={inputClass} />
@@ -133,7 +133,7 @@ export default function FormAtleta({ textoBotao, onSalvar }: Props) {
           <div className="w-20 h-24 shrink-0 rounded-xl overflow-hidden bg-[#F4F4F5] flex items-center justify-center text-fem-red">
             {fotoPreview ? <img src={fotoPreview} alt="Foto do atleta" className="w-full h-full object-cover" /> : <Camera size={26} />}
           </div>
-          <div>
+          <div className="min-w-0">
             <h4 className="text-base font-black uppercase italic">{foto ? 'Foto selecionada' : 'Enviar foto *'}</h4>
             <p className="text-gray-500 text-xs leading-relaxed mt-1">
               {foto ? 'Toque para trocar a foto' : 'Rosto de frente, fundo claro. JPG, PNG ou WEBP, até 5MB.'}

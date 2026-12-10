@@ -150,7 +150,7 @@ export function DocumentosClube({ clube, versao }: Props) {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button onClick={() => baixar(l, 'doc')} disabled={!!baixando} className="flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-fem-red transition-colors disabled:opacity-50">
                   {baixando === l.id + 'doc' ? <Loader2 className="animate-spin" size={14} /> : <FileText size={14} />} Documento
                 </button>

@@ -193,9 +193,9 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
         </div>
       )}
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 [&>*]:min-w-0">
         {/* LINK DE INSCRIÇÃO */}
-        <div className="bg-white border border-black/5 rounded-3xl p-6 md:p-8 shadow-sm">
+        <div className="bg-white border border-black/5 rounded-3xl p-5 md:p-8 shadow-sm min-w-0">
           <div className="flex items-center gap-3 mb-2">
             <Link2 className="text-fem-red" size={20} />
             <h3 className="text-lg font-black uppercase italic tracking-tight">Link para os atletas</h3>
@@ -207,7 +207,7 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
           {clube.convite_ativo ? (
             <>
               <div className="flex items-center gap-2 bg-[#F4F4F5] rounded-2xl p-2 pl-4">
-                <span className="flex-1 text-xs font-semibold text-gray-600 truncate">{link}</span>
+                <span className="flex-1 min-w-0 text-xs font-semibold text-gray-600 truncate">{link.replace(/^https?:\/\//, '')}</span>
                 <button onClick={copiar} className="shrink-0 flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-fem-red transition-colors">
                   {copiado ? <CheckCircle2 size={14} /> : <Copy size={14} />} {copiado ? 'Copiado' : 'Copiar'}
                 </button>
@@ -235,7 +235,7 @@ export default function InscricoesClube({ clube, onClubeAtualizado, onRegistrado
         </div>
 
         {/* CADASTRO DIRETO */}
-        <div className="bg-white border border-black/5 rounded-3xl p-6 md:p-8 shadow-sm">
+        <div className="bg-white border border-black/5 rounded-3xl p-5 md:p-8 shadow-sm min-w-0">
           <div className="flex items-center gap-3 mb-2">
             <UserPlus className="text-fem-red" size={20} />
             <h3 className="text-lg font-black uppercase italic tracking-tight">Cadastrar atleta</h3>

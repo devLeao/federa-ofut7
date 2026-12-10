@@ -92,7 +92,7 @@ export default function TransferenciasClube({ clube, config }: Props) {
   return (
     <div className="space-y-6">
       {/* PEDIR TRANSFERÊNCIA */}
-      <div className="bg-white border border-black/5 rounded-3xl p-6 md:p-8 shadow-sm">
+      <div className="bg-white border border-black/5 rounded-3xl p-5 md:p-8 shadow-sm min-w-0">
         <div className="flex items-center gap-3 mb-2">
           <ArrowRightLeft className="text-fem-red" size={20} />
           <h3 className="text-lg font-black uppercase italic tracking-tight">Pedir transferência</h3>
@@ -103,7 +103,7 @@ export default function TransferenciasClube({ clube, config }: Props) {
         </p>
 
         <form onSubmit={buscar} className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1 flex flex-col gap-2">
+          <div className="flex-1 min-w-0 flex flex-col gap-2">
             <label className={labelClass}>CPF do atleta</label>
             <input value={cpf} onChange={(e) => { setCpf(formatCpf(e.target.value)); setEncontrado(null) }} inputMode="numeric" placeholder="000.000.000-00" className={inputClass} />
           </div>
@@ -172,7 +172,7 @@ export default function TransferenciasClube({ clube, config }: Props) {
 
                   {t.sou_destino && aberta && (
                     <div className="bg-[#FAFAFA] border border-black/5 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center gap-4">
-                      <div className="flex-1 text-sm">
+                      <div className="flex-1 min-w-0 text-sm">
                         {config?.chave_pix ? (
                           <>
                             <p className="font-bold">Pague {formatMoeda(t.valor)} no Pix:</p>
@@ -187,7 +187,7 @@ export default function TransferenciasClube({ clube, config }: Props) {
                         )}
                         {t.status === 'em_analise' && <p className="text-[11px] text-blue-700 font-bold mt-2">Comprovante enviado. Aguarde a federação conferir.</p>}
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <label className="relative flex items-center gap-2 px-4 py-3 bg-fem-red text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-black transition-colors cursor-pointer">
                           {enviando === t.id ? <Loader2 className="animate-spin" size={14} /> : t.status === 'em_analise' ? <Receipt size={14} /> : <Upload size={14} />}
                           {t.status === 'em_analise' ? 'Trocar comprovante' : 'Enviar comprovante'}

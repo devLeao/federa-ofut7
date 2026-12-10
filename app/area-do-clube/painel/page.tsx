@@ -80,9 +80,9 @@ export default function PainelClube() {
   const incompleto = !clube.responsavel_cpf || !clube.responsavel_telefone || !clube.escudo_url
 
   return (
-    <main className="min-h-screen bg-[#F4F4F5] text-black">
+    <main className="min-h-screen bg-[#F4F4F5] text-black overflow-x-hidden">
       {/* TOPO */}
-      <header className="relative bg-[#0A0A0A] text-white px-6 pt-10 pb-24 overflow-hidden">
+      <header className="relative bg-[#0A0A0A] text-white px-4 sm:px-6 pt-8 pb-24 overflow-hidden">
         <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] bg-fem-red/25 blur-[140px] rounded-full pointer-events-none" />
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="flex items-center justify-between gap-4 mb-10">
@@ -92,12 +92,12 @@ export default function PainelClube() {
             </button>
           </div>
           <div className="flex items-center gap-5">
-            <div className="w-20 h-20 shrink-0 rounded-3xl bg-white flex items-center justify-center overflow-hidden">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl sm:rounded-3xl bg-white flex items-center justify-center overflow-hidden">
               {clube.escudo_url ? <img src={clube.escudo_url} alt={clube.nome} className="w-full h-full object-contain p-2" /> : <Shield className="text-fem-red" size={34} />}
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-fem-red">Área do Clube</p>
-              <h1 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter truncate">{clube.nome}</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none break-words">{clube.nome}</h1>
               <Link href={`/clubes/${clube.slug}`} className="inline-flex items-center gap-1.5 mt-1 text-[10px] font-bold uppercase tracking-widest text-white/50 hover:text-white">
                 Ver página pública <ExternalLink size={12} />
               </Link>
@@ -106,7 +106,7 @@ export default function PainelClube() {
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-6 -mt-12 relative z-20 pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-12 relative z-20 pb-24 min-w-0">
         {/* ABAS */}
         <nav className="bg-white border border-black/5 rounded-2xl p-1.5 shadow-xl shadow-black/5 flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {abas.map(({ id, label, icon: Icon }) => (

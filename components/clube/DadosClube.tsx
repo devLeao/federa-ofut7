@@ -69,7 +69,7 @@ export default function DadosClube({ clube, onSalvo }: Props) {
   }
 
   return (
-    <form onSubmit={salvar} className="grid lg:grid-cols-[280px_1fr] gap-6 items-start">
+    <form onSubmit={salvar} className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start [&>*]:min-w-0">
       <div className="bg-white border border-black/5 rounded-3xl p-6 text-center shadow-sm">
         <div className="w-36 h-36 mx-auto rounded-3xl bg-[#F4F4F5] border border-black/5 flex items-center justify-center overflow-hidden">
           {escudoUrl ? <img src={escudoUrl} alt="Escudo" className="w-full h-full object-contain p-3" /> : <Shield className="text-gray-300" size={56} />}
@@ -82,12 +82,12 @@ export default function DadosClube({ clube, onSalvo }: Props) {
         <p className="text-[11px] text-gray-400 mt-3">PNG com fundo transparente fica melhor. Até 2MB.</p>
       </div>
 
-      <div className="bg-white border border-black/5 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+      <div className="bg-white border border-black/5 rounded-3xl p-5 md:p-8 shadow-sm space-y-6">
         <div>
           <h3 className="text-lg font-black uppercase italic tracking-tight">Informações do clube</h3>
           <p className="text-xs text-gray-500 mt-1">Nome, cidade e escudo aparecem na página pública. O endereço vai só na ficha de inscrição.</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 [&>*]:min-w-0">
           <div className="flex flex-col gap-2">
             <label className={labelClass}>Nome do clube</label>
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={60} className={inputClass} />
@@ -106,7 +106,7 @@ export default function DadosClube({ clube, onSalvo }: Props) {
           <h3 className="text-lg font-black uppercase italic tracking-tight">Responsável</h3>
           <p className="text-xs text-gray-500 mt-1">Só a federação vê estes dados.</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 [&>*]:min-w-0">
           <div className="flex flex-col gap-2">
             <label className={labelClass}>Nome completo</label>
             <input value={respNome} onChange={(e) => setRespNome(e.target.value)} maxLength={60} className={inputClass} />
