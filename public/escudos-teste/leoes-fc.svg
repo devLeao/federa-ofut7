@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 232">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7CF5A"/>
+      <stop offset="1" stop-color="#C08A16"/>
+    </linearGradient>
+    <linearGradient id="preto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#222"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 6 L188 32 V108 C188 164 148 202 100 226 C52 202 12 164 12 108 V32 Z" fill="url(#ouro)"/>
+  <path d="M100 20 L174 42 V108 C174 156 140 189 100 210 C60 189 26 156 26 108 V42 Z" fill="url(#preto)"/>
+  <!-- listras verticais discretas -->
+  <path d="M80 40 V200 M120 40 V200" stroke="#ffffff" stroke-opacity="0.06" stroke-width="16"/>
+  <!-- coroa -->
+  <path d="M66 74 L76 50 L90 66 L100 44 L110 66 L124 50 L134 74 Z" fill="url(#ouro)"/>
+  <rect x="66" y="74" width="68" height="8" rx="2" fill="url(#ouro)"/>
+  <!-- monograma -->
+  <text x="100" y="160" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="84" fill="url(#ouro)">L</text>
+  <!-- estrelas -->
+  <path d="M52 128 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1 z" fill="url(#ouro)"/>
+  <path d="M148 128 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1 z" fill="url(#ouro)"/>
+  <!-- faixa -->
+  <rect x="40" y="176" width="120" height="22" rx="4" fill="#B31312"/>
+  <text x="100" y="192" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="14" fill="#fff" letter-spacing="2">LEÕES FC</text>
+</svg>

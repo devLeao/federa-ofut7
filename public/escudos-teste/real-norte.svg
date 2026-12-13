@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="azul" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <!-- anel externo -->
+  <circle cx="110" cy="110" r="104" fill="#fff"/>
+  <circle cx="110" cy="110" r="98" fill="url(#azul)"/>
+  <circle cx="110" cy="110" r="74" fill="#fff"/>
+  <circle cx="110" cy="110" r="68" fill="url(#azul)"/>
+  <!-- estrela da rosa dos ventos -->
+  <path d="M110 60 L119 101 L160 110 L119 119 L110 160 L101 119 L60 110 L101 101 Z" fill="#fff"/>
+  <path d="M110 60 L119 101 L110 110 Z M160 110 L119 119 L110 110 Z M110 160 L101 119 L110 110 Z M60 110 L101 101 L110 110 Z" fill="#BFDBFE"/>
+  <circle cx="110" cy="110" r="14" fill="#B31312" stroke="#fff" stroke-width="3"/>
+  <text x="110" y="57" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="11" fill="#fff">N</text>
+  <!-- faixa com o nome -->
+  <path d="M18 150 H202 L192 166 L202 182 H18 L28 166 Z" fill="#B31312" stroke="#fff" stroke-width="3"/>
+  <text x="110" y="172" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="17" fill="#fff" letter-spacing="2">REAL NORTE</text>
+  <text x="110" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#BFDBFE" letter-spacing="2">VESPASIANO</text>
+</svg>

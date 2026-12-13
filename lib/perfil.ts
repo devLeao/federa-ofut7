@@ -4,7 +4,7 @@ export type Perfil = {
   id: string
   nome: string
   email: string
-  role: 'admin' | 'arbitro'
+  role: 'admin' | 'arbitro' | 'clube' | 'consulta'
   ativo: boolean
   created_at: string
 }
@@ -21,4 +21,11 @@ export async function getPerfilLogado(): Promise<Perfil | null> {
     .maybeSingle()
 
   return data && data.ativo ? (data as Perfil) : null
+}
+
+// Para onde cada papel vai depois do login
+export function destinoDoPerfil(perfil: Perfil) {
+  if (perfil.role === 'admin' || perfil.role === 'consulta') return '/admin'
+  if (perfil.role === 'clube') return '/area-do-clube/painel'
+  return '/area-do-arbitro/dashboard'
 }
