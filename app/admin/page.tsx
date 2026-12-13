@@ -25,7 +25,7 @@ export default function AreaAdmin() {
   // Só admin e consulta entram aqui
   useEffect(() => {
     getPerfilLogado().then((p) => {
-      if (!p) return router.replace('/area-do-arbitro')
+      if (!p) return router.replace('/entrar')
       if (p.role !== 'admin' && p.role !== 'consulta') return router.replace(destinoDoPerfil(p))
       setPerfil(p)
     })
@@ -55,7 +55,7 @@ export default function AreaAdmin() {
 
   async function handleSignOut() {
     await supabase.auth.signOut()
-    router.push('/area-do-arbitro')
+    router.push('/entrar')
   }
 
   if (!perfil) {
@@ -82,7 +82,7 @@ export default function AreaAdmin() {
           <div>
             {isAdmin ? (
               <Link href="/area-do-arbitro/dashboard" className="text-gray-500 hover:text-fem-red transition-all flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest mb-3">
-                <ArrowLeft size={14} /> Painel de Súmulas
+                <ArrowLeft size={14} /> Enviar súmulas
               </Link>
             ) : (
               <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">

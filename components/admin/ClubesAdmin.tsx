@@ -46,7 +46,7 @@ export default function ClubesAdmin({ podeEditar, onVerAtletas }: Props) {
     const result = await res.json()
     setSalvando(false)
     if (!res.ok) return alert('Erro ao criar clube: ' + result.error)
-    alert(`Clube ${clubeNome} criado!\n\nPasse para o representante:\nSite: ${window.location.origin}/area-do-clube\nE-mail: ${email}\nSenha: a que você definiu`)
+    alert(`Clube ${clubeNome} criado!\n\nPasse para o representante:\nSite: ${window.location.origin}/entrar\nE-mail: ${email}\nSenha: a que você definiu`)
     setClubeNome(''); setCidade(''); setResponsavelNome(''); setEmail(''); setPassword('')
     carregar()
   }

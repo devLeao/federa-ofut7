@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 // Rolagem suave só na roda do mouse (computador). No celular o toque usa a
 // rolagem nativa do aparelho: com o syncTouch ligado a tela "escorregava".
 // Nas telas de sistema (painéis e formulários) a rolagem é sempre nativa.
-const SEM_EFEITO = ['/admin', '/area-do-clube', '/area-do-arbitro', '/inscricao']
+const SEM_EFEITO = ['/admin', '/entrar', '/area-do-clube', '/area-do-arbitro', '/inscricao']
 
 // children como "any": o react-lenis usa tipos antigos do React, e o
 // ReactNode novo não é aceito por ele (quebra o build).

@@ -43,7 +43,7 @@ export default function ComoSeRegistrar() {
           </ol>
 
           <div className="grid md:grid-cols-2 gap-5">
-            <Link href="/area-do-clube" className="group bg-[#0A0A0A] text-white rounded-3xl p-8 flex items-center justify-between gap-6 hover:bg-fem-red transition-colors">
+            <Link href="/entrar" className="group bg-[#0A0A0A] text-white rounded-3xl p-8 flex items-center justify-between gap-6 hover:bg-fem-red transition-colors">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-fem-red group-hover:text-white/70">Sou representante</p>
                 <h3 className="text-2xl font-black uppercase italic tracking-tight mt-1">Área do Clube</h3>

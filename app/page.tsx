@@ -109,10 +109,6 @@ export default function Home() {
               Institucional
             </Link>
             
-            <Link href="/area-do-arbitro" className="hover:text-black transition-colors text-white">
-              Área do Árbitro
-            </Link>
-
             <Link href="/clubes" className="hover:text-black transition-colors">
               Clubes
             </Link>
@@ -121,8 +117,8 @@ export default function Home() {
               Atletas
             </Link>
 
-            <Link href="/area-do-clube" className="hover:text-black transition-colors">
-              Área do Clube
+            <Link href="/entrar" className="hover:text-black transition-colors">
+              Área Restrita
             </Link>
 
             <Link href="/sumulas">
@@ -172,14 +168,6 @@ export default function Home() {
                   Institucional
                 </Link>
                 
-                <Link 
-                  href="/area-do-arbitro" 
-                  onClick={() => setIsMenuOpen(false)} 
-                  className="text-2xl font-black uppercase italic hover:text-black transition-colors"
-                >
-                  Área do Árbitro
-                </Link>
-
                 <Link
                   href="/clubes"
                   onClick={() => setIsMenuOpen(false)}
@@ -197,11 +185,11 @@ export default function Home() {
                 </Link>
 
                 <Link
-                  href="/area-do-clube"
+                  href="/entrar"
                   onClick={() => setIsMenuOpen(false)}
                   className="text-2xl font-black uppercase italic hover:text-black transition-colors"
                 >
-                  Área do Clube
+                  Área Restrita
                 </Link>
 
                 <Link 
@@ -857,7 +845,7 @@ export default function Home() {
           <li><Link href="/" className="hover:text-black transition-colors">Início</Link></li>
           <li><Link href="/institucional" className="hover:text-black transition-colors">Institucional</Link></li>
           <li><Link href="/clubes" className="hover:text-black transition-colors">Clubes Filiados</Link></li>
-          <li><Link href="/area-do-clube" className="hover:text-black transition-colors">Área do Clube</Link></li>
+          <li><Link href="/entrar" className="hover:text-black transition-colors">Área Restrita</Link></li>
           <li><Link href="/atletas" className="hover:text-black transition-colors">Atletas Inscritos</Link></li>
 
           <li><Link href="/sumulas" className="hover:text-black transition-colors">Central de Súmulas</Link></li>

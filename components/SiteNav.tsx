@@ -11,8 +11,7 @@ const links = [
   { href: '/institucional', label: 'Institucional' },
   { href: '/clubes', label: 'Clubes' },
   { href: '/atletas', label: 'Atletas' },
-  { href: '/area-do-clube', label: 'Área do Clube' },
-  { href: '/area-do-arbitro', label: 'Área do Árbitro' },
+  { href: '/entrar', label: 'Área Restrita' },
 ]
 
 // Navbar vermelha das páginas internas (mesma identidade da home)

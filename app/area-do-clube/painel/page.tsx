@@ -45,7 +45,7 @@ export default function PainelClube() {
 
   useEffect(() => {
     getPerfilLogado().then(async (p) => {
-      if (!p) return router.replace('/area-do-clube')
+      if (!p) return router.replace('/entrar')
       if (p.role !== 'clube') return router.replace(destinoDoPerfil(p))
       setPerfil(p)
       await carregarClube(p.id)
@@ -56,7 +56,7 @@ export default function PainelClube() {
 
   async function sair() {
     await supabase.auth.signOut()
-    router.push('/area-do-clube')
+    router.push('/entrar')
   }
 
   if (semClube) {

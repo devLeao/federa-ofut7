@@ -17,7 +17,7 @@ export default function DashboardArbitro() {
   // Sem login (ou sem perfil ativo) volta para a tela de acesso
   useEffect(() => {
     getPerfilLogado().then((p) => {
-      if (!p) router.replace('/area-do-arbitro')
+      if (!p) router.replace('/entrar')
       else if (p.role === 'clube' || p.role === 'consulta') router.replace(destinoDoPerfil(p))
       else setPerfil(p)
     })
@@ -26,7 +26,7 @@ export default function DashboardArbitro() {
   // Função para deslogar
   async function handleSignOut() {
     await supabase.auth.signOut()
-    router.push('/area-do-arbitro')
+    router.push('/entrar')
   }
 
   async function handleUpload(e: React.FormEvent) {

@@ -5,8 +5,9 @@ import { Perfil } from '@/lib/perfil'
 import { botaoAdmin, cardAdmin, inputAdmin, labelAdmin, tokenAtual } from '@/components/admin/ui'
 import { Eye, Loader2, Power, UserPlus, Users } from 'lucide-react'
 
+// Acessos antigos de árbitro só aparecem na lista (para poder desativar)
 const papeis = {
-  arbitro: { label: 'Árbitro', desc: 'Envia súmulas das partidas.' },
+  arbitro: { label: 'Árbitro (antigo)', desc: '' },
   consulta: { label: 'Consulta', desc: 'Vê atletas (com CPF/RG), clubes e transferências. Não altera nada.' },
 } as const
 
@@ -16,7 +17,7 @@ export default function AcessosAdmin() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [role, setRole] = useState<Papel>('arbitro')
+  const [role, setRole] = useState<Papel>('consulta')
   const [loading, setLoading] = useState(false)
   const [acessos, setAcessos] = useState<Perfil[]>([])
 
@@ -60,12 +61,12 @@ export default function AcessosAdmin() {
           </div>
           <div>
             <h2 className="text-xl font-black uppercase italic tracking-tighter">Novo acesso</h2>
-            <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Árbitros e pessoas autorizadas</p>
+            <p className="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Pessoas autorizadas a consultar</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          {(Object.keys(papeis) as Papel[]).map((p) => (
+        <div className="grid grid-cols-1 gap-3">
+          {(['consulta'] as Papel[]).map((p) => (
             <button
               type="button"
               key={p}
