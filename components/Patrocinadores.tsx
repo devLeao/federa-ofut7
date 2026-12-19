@@ -3,9 +3,9 @@ import Image from 'next/image'
 // Faixa "Patrocinadores oficiais" no fim das páginas, logo acima do rodapé.
 // Logos sem card: em cinza e apagadas; ganham cor quando passa o mouse.
 const patrocinadores = [
-  { nome: 'Koala Esportes', src: '/patrocinador3.png', href: null, largura: 120, altura: 104 },
-  { nome: 'DevLeão Agency', src: '/patrocinador1.png', href: 'https://devleaoagencia.netlify.app/', largura: 70, altura: 66 },
-  { nome: 'Liga 13', src: '/patrocinador2.png', href: 'https://liga13.vercel.app/', largura: 56, altura: 72 },
+  { nome: 'Koala Esportes', src: '/patrocinador3.png', href: null, largura: 160, altura: 139 },
+  { nome: 'DevLeão Agency', src: '/patrocinador1.png', href: 'https://devleaoagencia.netlify.app/', largura: 90, altura: 85 },
+  { nome: 'Liga 13', src: '/patrocinador2.png', href: 'https://liga13.vercel.app/', largura: 70, altura: 90 },
 ]
 
 export default function Patrocinadores() {
@@ -24,7 +24,7 @@ export default function Patrocinadores() {
                 width={largura}
                 height={altura}
                 title={nome}
-                className="h-12 md:h-16 w-auto object-contain grayscale opacity-50 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105"
+                className="h-16 md:h-20 w-auto object-contain grayscale brightness-150 opacity-70 transition-all duration-500 group-hover:grayscale-0 group-hover:brightness-100 group-hover:opacity-100 group-hover:scale-105"
               />
             )
             return href ? (
