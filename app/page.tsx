@@ -320,60 +320,73 @@ export default function Home() {
     {/* O "GABINETE" DA PLACA */}
     <div className="relative h-[80px] md:h-[130px] w-full flex items-center bg-black rounded-lg overflow-hidden border border-white/10 shadow-2xl">
       
-      {/* 1. LADO ESQUERDO: Patrocinador 1 (DevLeão) */}
-      <a 
-        href="https://devleaoagencia.netlify.app/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="w-[25%] h-full flex items-center justify-center bg-white/5 border-r border-white/10 p-2 hover:bg-white/10 transition-all group"
+      {/* 1. LADO ESQUERDO: Koala Esportes (fundo amarelo da marca) */}
+      <div
+        className="w-[30%] h-full flex items-center justify-center bg-[#EEC837] border-r border-white/10 p-1 md:p-2 group"
+        title="Koala Esportes"
       >
-        <Image 
-          src="/patrocinador1.png" 
-          alt="Patrocinador 1" 
-          width={100} 
-          height={50} 
-          className="object-contain max-h-full group-hover:scale-105 transition-transform"
+        <Image
+          src="/patrocinador3.jpg"
+          alt="Koala Esportes"
+          width={160}
+          height={140}
+          className="object-contain max-h-full w-auto group-hover:scale-105 transition-transform"
         />
-      </a>
+      </div>
 
-      {/* 2. CENTRO: VÍDEO COM LINK WHATSAPP - AJUSTE PARA NÃO CORTAR NO MOBILE */}
-      <a 
-        href="https://wa.me/553188211021?text=Olá! Tenho interesse em anunciar na FEM7SOC." 
-        target="_blank" 
+      {/* 2. CENTRO: VÍDEO COM LINK WHATSAPP - 'object-contain' para não cortar no mobile */}
+      <a
+        href="https://wa.me/553188211021?text=Olá! Tenho interesse em anunciar na FEM7SOC."
+        target="_blank"
         rel="noopener noreferrer"
-        className="w-[50%] h-full relative bg-black block group cursor-pointer"
+        className="w-[40%] h-full relative bg-black block group cursor-pointer"
       >
         <video
           autoPlay
           loop
           muted
           playsInline
-          // MUDANÇA AQUI: 'object-contain' garante que o conteúdo do vídeo apareça 100% sem cortes
           className="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity"
         >
           <source src="/patrocinadores.mp4" type="video/mp4" />
         </video>
-        
+
         {/* Overlay de LED e indicação de clique */}
         <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 pointer-events-none bg-[length:100%_2px,3px_100%]" />
       </a>
-      
-      {/* 3. LADO DIREITO: Patrocinador 2 (Liga 13) */}
-      <a 
-        href="https://liga13.vercel.app/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="w-[25%] h-full flex items-center justify-center bg-white/5 border-l border-white/10 p-2 hover:bg-white/10 transition-all group"
-      >
-        <Image 
-          src="/patrocinador2.png" 
-          alt="Patrocinador 2" 
-          width={100} 
-          height={50} 
-          className="object-contain max-h-full group-hover:scale-105 transition-transform"
-        />
-      </a>
+
+      {/* 3. LADO DIREITO: DevLeão e Liga 13 dividindo o espaço */}
+      <div className="w-[30%] h-full flex border-l border-white/10">
+        <a
+          href="https://devleaoagencia.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-1/2 h-full flex items-center justify-center bg-white/5 border-r border-white/10 p-1 md:p-2 hover:bg-white/10 transition-all group"
+        >
+          <Image
+            src="/patrocinador1.png"
+            alt="DevLeão"
+            width={100}
+            height={50}
+            className="object-contain max-h-full group-hover:scale-105 transition-transform"
+          />
+        </a>
+        <a
+          href="https://liga13.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-1/2 h-full flex items-center justify-center bg-white/5 p-1 md:p-2 hover:bg-white/10 transition-all group"
+        >
+          <Image
+            src="/patrocinador2.png"
+            alt="Liga 13"
+            width={100}
+            height={50}
+            className="object-contain max-h-full group-hover:scale-105 transition-transform"
+          />
+        </a>
+      </div>
 
       {/* Brilho de Vidro Superior */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
