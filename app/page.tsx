@@ -11,6 +11,7 @@ import {
   Instagram, Youtube 
 } from 'lucide-react'
 import { useLenis } from '@studio-freight/react-lenis'
+import Patrocinadores from '@/components/Patrocinadores'
 
 // Componente de Contador Animado
 function Counter({ value }: { value: number }) {
@@ -356,37 +357,21 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 pointer-events-none bg-[length:100%_2px,3px_100%]" />
       </a>
 
-      {/* 3. LADO DIREITO: DevLeão e Liga 13 dividindo o espaço */}
-      <div className="w-[30%] h-full flex border-l border-white/10">
-        <a
-          href="https://devleaoagencia.netlify.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-1/2 h-full flex items-center justify-center bg-white/5 border-r border-white/10 p-1 md:p-2 hover:bg-white/10 transition-all group"
-        >
-          <Image
-            src="/patrocinador1.png"
-            alt="DevLeão"
-            width={100}
-            height={50}
-            className="object-contain max-h-full group-hover:scale-105 transition-transform"
-          />
-        </a>
-        <a
-          href="https://liga13.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-1/2 h-full flex items-center justify-center bg-white/5 p-1 md:p-2 hover:bg-white/10 transition-all group"
-        >
-          <Image
-            src="/patrocinador2.png"
-            alt="Liga 13"
-            width={100}
-            height={50}
-            className="object-contain max-h-full group-hover:scale-105 transition-transform"
-          />
-        </a>
-      </div>
+      {/* 3. LADO DIREITO: DevLeão Agency */}
+      <a
+        href="https://devleaoagencia.netlify.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-[30%] h-full flex items-center justify-center bg-white/5 border-l border-white/10 p-1 md:p-2 hover:bg-white/10 transition-all group"
+      >
+        <Image
+          src="/patrocinador1.png"
+          alt="DevLeão Agency"
+          width={120}
+          height={60}
+          className="object-contain max-h-full group-hover:scale-105 transition-transform"
+        />
+      </a>
 
       {/* Brilho de Vidro Superior */}
       <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
@@ -821,6 +806,8 @@ export default function Home() {
   </div>
 </section>
 {/* FOOTER - CORES REAIS E MOBILE CENTERED */}
+<Patrocinadores />
+
 <footer className="bg-fem-red pt-20 pb-10 px-6 relative overflow-hidden">
   
   {/* MARCA D'ÁGUA SUTIL */}

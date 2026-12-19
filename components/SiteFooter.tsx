@@ -1,10 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Instagram, Youtube } from 'lucide-react'
+import Patrocinadores from '@/components/Patrocinadores'
 
 // Rodapé das páginas internas (mesmo da home)
 export default function SiteFooter() {
   return (
+    <>
+    <Patrocinadores />
     <footer className="bg-fem-red pt-20 pb-10 px-6 relative overflow-hidden">
       <div className="absolute right-0 bottom-0 text-[10rem] font-black text-white/[0.05] pointer-events-none select-none uppercase italic tracking-tighter -mb-10">
         FEM7SOC
@@ -69,5 +72,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   )
 }
