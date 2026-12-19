@@ -9,12 +9,12 @@ export const CARD_H = 760
 const RED = '#C4161C'
 const INK = '#1a1a1a'
 
-function loadImage(src: string) {
+function loadImage(src: string, semCors = false) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
     // Fotos do Supabase vêm de outro domínio: sem isso o canvas fica
     // "contaminado" e não dá para gerar PNG/PDF
-    if (/^https?:/.test(src)) img.crossOrigin = 'anonymous'
+    if (/^https?:/.test(src) && !semCors) img.crossOrigin = 'anonymous'
     img.onload = () => resolve(img)
     img.onerror = reject
     img.src = src
@@ -114,7 +114,13 @@ export async function drawCarteirinha(
   const family = getComputedStyle(document.body).fontFamily || 'sans-serif'
   const [logo, foto] = await Promise.all([
     loadImage('/logo.png'),
-    fotoUrl ? loadImage(fotoUrl).catch(() => null) : Promise.resolve(null),
+    fotoUrl
+      ? loadImage(fotoUrl).catch(() =>
+          // Na tela, se o site da foto não permitir o modo seguro, mostra mesmo assim
+          // (no PDF não dá: o canvas precisa estar "limpo" para exportar)
+          arredondado ? loadImage(fotoUrl, true).catch(() => null) : null,
+        )
+      : Promise.resolve(null),
   ])
 
   prepararFundo(ctx, arredondado)
